@@ -1,0 +1,3239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A grade-adaptive SAT-style math practice test for students in Grades 6 through 12, with two timed modules, detailed review, and targeted practice." />
+  <title>Grade 6–12 SAT-Style Math Practice</title>
+  <style>
+    :root {
+      --navy: #12355b;
+      --navy-2: #0a2748;
+      --blue: #1f67d2;
+      --blue-light: #eaf2ff;
+      --green: #1f8a5b;
+      --green-light: #e8f7f0;
+      --gold: #f2a900;
+      --red: #c43c4a;
+      --red-light: #fff0f2;
+      --ink: #17212b;
+      --muted: #647383;
+      --line: #d8e0e8;
+      --panel: #ffffff;
+      --page: #f4f7fa;
+      --shadow: 0 12px 30px rgba(18, 53, 91, 0.10);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: var(--page);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: 0.55; }
+
+    .hidden { display: none !important; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 68px;
+      padding: 10px 22px;
+      color: #fff;
+      background: var(--navy);
+      box-shadow: 0 2px 12px rgba(0,0,0,.14);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      border-radius: 10px;
+      color: var(--navy);
+      background: #fff;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      color: #cfe0f3;
+      font-size: .78rem;
+    }
+
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timer-box {
+      min-width: 104px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255,255,255,.34);
+      border-radius: 10px;
+      text-align: center;
+      background: rgba(255,255,255,.09);
+    }
+
+    .timer-label {
+      display: block;
+      font-size: .68rem;
+      color: #d5e4f3;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .timer-value {
+      display: block;
+      font-size: 1.12rem;
+      font-variant-numeric: tabular-nums;
+      font-weight: 750;
+    }
+
+    .timer-warning { color: #ffd36c; }
+    .timer-danger { color: #ff9eaa; }
+
+    .tool-button {
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 10px;
+      color: #fff;
+      background: transparent;
+      font-weight: 650;
+    }
+
+    .tool-button:hover { background: rgba(255,255,255,.10); }
+
+    .page-shell {
+      width: min(1180px, calc(100% - 28px));
+      margin: 28px auto 44px;
+    }
+
+    .screen-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .intro-hero {
+      padding: 44px clamp(24px, 6vw, 72px);
+      color: #fff;
+      background:
+        radial-gradient(circle at 86% 18%, rgba(255,255,255,.16), transparent 26%),
+        linear-gradient(135deg, var(--navy), #1d5b96);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: .78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      color: #c8e1ff;
+    }
+
+    .intro-hero h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+    }
+
+    .intro-hero p {
+      max-width: 760px;
+      margin: 18px 0 0;
+      color: #e4effb;
+      font-size: 1.02rem;
+    }
+
+    .intro-content {
+      display: grid;
+      grid-template-columns: 1.3fr .8fr;
+      gap: 30px;
+      padding: 34px clamp(22px, 5vw, 56px) 42px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .info-tile {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fbfdff;
+    }
+
+    .info-tile strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--navy);
+      font-size: 1.2rem;
+    }
+
+    .info-tile span {
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .instructions h2, .start-panel h2 {
+      margin: 0 0 14px;
+      color: var(--navy);
+      font-size: 1.25rem;
+    }
+
+    .instruction-list {
+      padding-left: 22px;
+      margin: 0;
+    }
+
+    .instruction-list li { margin: 9px 0; }
+
+    .start-panel {
+      align-self: start;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #f8fbff;
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--navy);
+      font-size: .86rem;
+      font-weight: 750;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid #b9c6d3;
+      border-radius: 9px;
+      background: #fff;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(31,103,210,.14);
+    }
+
+    .primary-button, .secondary-button, .danger-button {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 760;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    }
+
+    .primary-button {
+      border: 1px solid var(--blue);
+      color: #fff;
+      background: var(--blue);
+      box-shadow: 0 7px 15px rgba(31,103,210,.18);
+    }
+
+    .primary-button:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: #1859ba;
+    }
+
+    .secondary-button {
+      border: 1px solid #9fb0c2;
+      color: var(--navy);
+      background: #fff;
+    }
+
+    .secondary-button:hover:not(:disabled) { background: #f1f6fb; }
+
+    .danger-button {
+      border: 1px solid var(--red);
+      color: #fff;
+      background: var(--red);
+    }
+
+    .wide-button { width: 100%; margin-top: 16px; }
+
+    .continue-button {
+      width: 100%;
+      margin-top: 10px;
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .privacy-note, .disclaimer {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .test-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .question-panel, .navigator-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .question-panel { overflow: hidden; }
+
+    .question-statusbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 22px;
+      border-bottom: 1px solid var(--line);
+      background: #f7faff;
+    }
+
+    .question-count {
+      margin: 0;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #1859ba;
+      background: var(--blue-light);
+      font-size: .77rem;
+      font-weight: 760;
+    }
+
+    .question-body {
+      min-height: 490px;
+      padding: clamp(24px, 4vw, 44px);
+    }
+
+    .question-number-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 18px;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--navy);
+      font-weight: 800;
+    }
+
+    .question-text {
+      margin: 0 0 24px;
+      font-size: clamp(1.08rem, 2vw, 1.28rem);
+      line-height: 1.65;
+    }
+
+    .math-display {
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+      margin: 15px 0;
+      padding: 12px 18px;
+      border-left: 4px solid var(--blue);
+      background: #f5f9ff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.18em;
+    }
+
+    .mini-table {
+      width: min(440px, 100%);
+      margin: 18px 0;
+      border-collapse: collapse;
+      text-align: center;
+      background: #fff;
+    }
+
+    .mini-table th, .mini-table td {
+      padding: 10px 14px;
+      border: 1px solid #aab7c4;
+    }
+
+    .mini-table th { background: #eef4fb; }
+
+    .choices {
+      display: grid;
+      gap: 12px;
+    }
+
+    .choice {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      align-items: center;
+      min-height: 58px;
+      padding: 11px 14px;
+      border: 1.5px solid #b9c6d3;
+      border-radius: 11px;
+      background: #fff;
+      transition: border .12s ease, background .12s ease, box-shadow .12s ease;
+    }
+
+    .choice:hover {
+      border-color: #7697ba;
+      background: #f8fbff;
+    }
+
+    .choice.selected {
+      border-color: var(--blue);
+      background: var(--blue-light);
+      box-shadow: 0 0 0 2px rgba(31,103,210,.10);
+    }
+
+    .choice-letter {
+      display: grid;
+      place-items: center;
+      width: 31px;
+      height: 31px;
+      border: 1px solid #9daebe;
+      border-radius: 50%;
+      color: var(--navy);
+      background: #fff;
+      font-size: .83rem;
+      font-weight: 800;
+    }
+
+    .choice.selected .choice-letter {
+      border-color: var(--blue);
+      color: #fff;
+      background: var(--blue);
+    }
+
+    .choice input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .numeric-wrap {
+      max-width: 390px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #f8fbff;
+    }
+
+    .numeric-wrap .text-input {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .numeric-help {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .question-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 22px;
+      border-top: 1px solid var(--line);
+      background: #f7faff;
+    }
+
+    .footer-left, .footer-right {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .mark-button.marked {
+      border-color: var(--gold);
+      color: #7a5300;
+      background: #fff5d7;
+    }
+
+    .navigator-panel {
+      position: sticky;
+      top: 88px;
+      padding: 20px;
+    }
+
+    .navigator-panel h2 {
+      margin: 0 0 4px;
+      color: var(--navy);
+      font-size: 1.05rem;
+    }
+
+    .navigator-panel > p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .nav-number {
+      aspect-ratio: 1;
+      border: 1px solid #aebdcb;
+      border-radius: 8px;
+      color: var(--navy);
+      background: #fff;
+      font-weight: 750;
+    }
+
+    .nav-number:hover { background: #eef5fc; }
+    .nav-number.current { outline: 3px solid rgba(31,103,210,.22); border-color: var(--blue); }
+    .nav-number.answered { color: #fff; border-color: var(--blue); background: var(--blue); }
+    .nav-number.marked { box-shadow: inset 0 -5px 0 var(--gold); }
+
+    .legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin: 18px 0;
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    .legend-item { display: flex; align-items: center; gap: 7px; }
+    .legend-dot { width: 16px; height: 16px; border-radius: 4px; border: 1px solid #aebdcb; background: #fff; }
+    .legend-dot.answered { border-color: var(--blue); background: var(--blue); }
+    .legend-dot.review { box-shadow: inset 0 -5px 0 var(--gold); }
+
+    .progress-track {
+      overflow: hidden;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e9f0;
+    }
+
+    .progress-bar {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--blue);
+      transition: width .2s ease;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin: 6px 0 18px;
+      color: var(--muted);
+      font-size: .76rem;
+    }
+
+    .results-hero {
+      padding: 34px clamp(22px, 5vw, 54px);
+      color: #fff;
+      background: linear-gradient(135deg, var(--navy), #1d5b96);
+    }
+
+    .results-hero h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.7rem); }
+    .results-hero p { margin: 8px 0 0; color: #dbeafb; }
+
+    .results-content { padding: 30px clamp(20px, 5vw, 50px) 44px; }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .score-card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fbfdff;
+    }
+
+    .score-card.primary {
+      color: #fff;
+      border-color: var(--navy);
+      background: var(--navy);
+    }
+
+    .score-card span { display: block; font-size: .78rem; color: var(--muted); }
+    .score-card.primary span { color: #cfe0f3; }
+    .score-card strong { display: block; margin-top: 4px; font-size: 1.7rem; }
+
+    .result-section {
+      margin-top: 28px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+    }
+
+    .result-section h2 { margin: 0 0 14px; color: var(--navy); font-size: 1.25rem; }
+
+    .topic-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 1fr) 2fr 70px;
+      gap: 12px;
+      align-items: center;
+      margin: 12px 0;
+    }
+
+    .topic-name { font-size: .88rem; font-weight: 700; }
+    .topic-track { overflow: hidden; height: 10px; border-radius: 999px; background: #e4eaf0; }
+    .topic-fill { height: 100%; background: var(--green); }
+    .topic-score { text-align: right; color: var(--muted); font-size: .82rem; }
+
+    .review-list { display: grid; gap: 14px; }
+
+    .review-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .review-card.correct { border-left: 5px solid var(--green); }
+    .review-card.incorrect { border-left: 5px solid var(--red); }
+
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: #f7faff;
+    }
+
+    .review-head strong { color: var(--navy); }
+    .status-correct { color: var(--green); font-weight: 800; }
+    .status-incorrect { color: var(--red); font-weight: 800; }
+
+    .review-body { padding: 16px; }
+    .review-body p { margin: 6px 0; }
+    .answer-line { font-size: .9rem; }
+    .explanation {
+      margin-top: 12px !important;
+      padding: 12px;
+      border-radius: 9px;
+      background: #f5f8fb;
+      color: #334454;
+    }
+
+    .results-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+
+    .section-note {
+      margin: -4px 0 16px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .analysis-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fbfdff;
+    }
+
+    .analysis-card.strength { border-top: 5px solid var(--green); }
+    .analysis-card.weakness { border-top: 5px solid var(--red); }
+    .analysis-card.focus { border-top: 5px solid var(--blue); }
+
+    .analysis-card h3 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+
+    .analysis-card p {
+      margin: 8px 0;
+      color: #334454;
+      font-size: .9rem;
+    }
+
+    .analysis-card ul {
+      margin: 8px 0 0;
+      padding-left: 19px;
+    }
+
+    .analysis-card li { margin: 7px 0; }
+
+    .wrong-summary {
+      margin: 0 0 16px;
+      padding: 13px 15px;
+      border: 1px solid #f0c6cc;
+      border-radius: 10px;
+      color: #7b2630;
+      background: var(--red-light);
+    }
+
+    .perfect-summary {
+      border-color: #b9decf;
+      color: #176743;
+      background: var(--green-light);
+    }
+
+    .solution-title {
+      margin: 15px 0 7px;
+      color: var(--navy);
+      font-size: .9rem;
+      font-weight: 800;
+    }
+
+    .solution-steps {
+      margin: 0;
+      padding: 12px 16px 12px 36px;
+      border-radius: 9px;
+      color: #334454;
+      background: #f5f8fb;
+    }
+
+    .solution-steps li { margin: 7px 0; }
+
+    .focus-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-left: 4px solid var(--blue);
+      background: var(--blue-light);
+      color: #25445f;
+      font-size: .88rem;
+    }
+
+    .practice-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .practice-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .practice-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      background: #f7faff;
+    }
+
+    .practice-head strong { color: var(--navy); }
+
+    .practice-domain {
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: #24518a;
+      background: var(--blue-light);
+      font-size: .74rem;
+      font-weight: 750;
+    }
+
+    .practice-body { padding: 16px; }
+    .practice-question { font-size: 1rem; }
+
+    .practice-workspace {
+      min-height: 54px;
+      margin: 14px 0;
+      border-bottom: 1px dashed #b9c6d3;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .solution-details {
+      margin-top: 12px;
+      border: 1px solid #c9d7e5;
+      border-radius: 10px;
+      background: #fbfdff;
+    }
+
+    .solution-details summary {
+      padding: 12px 14px;
+      color: var(--blue);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .solution-details[open] summary { border-bottom: 1px solid var(--line); }
+    .solution-details-content { padding: 14px; }
+    .solution-details-content p { margin: 0 0 10px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: rgba(5, 21, 38, .66);
+    }
+
+    .modal {
+      width: min(560px, 100%);
+      max-height: min(720px, 92vh);
+      overflow: auto;
+      border-radius: 15px;
+      background: #fff;
+      box-shadow: 0 25px 70px rgba(0,0,0,.30);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      color: #fff;
+      background: var(--navy);
+    }
+
+    .modal-head h2 { margin: 0; font-size: 1.12rem; }
+    .close-button { width: 36px; height: 36px; border: 0; border-radius: 8px; color: #fff; background: rgba(255,255,255,.12); font-size: 1.25rem; }
+    .modal-body { padding: 20px; }
+
+    .reference-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .formula-card {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #f9fbfd;
+    }
+
+    .formula-card strong { display: block; margin-bottom: 4px; color: var(--navy); }
+
+    .calculator-display {
+      width: 100%;
+      min-height: 54px;
+      margin-bottom: 12px;
+      padding: 10px 13px;
+      border: 1px solid #aebdcb;
+      border-radius: 9px;
+      text-align: right;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .calculator-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+    .calc-key { min-height: 48px; border: 1px solid #b7c4d1; border-radius: 9px; background: #f7faff; font-weight: 750; }
+    .calc-key.operator { color: var(--blue); background: var(--blue-light); }
+    .calc-key.equals { color: #fff; border-color: var(--blue); background: var(--blue); }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 80;
+      max-width: 340px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      color: #fff;
+      background: #263746;
+      box-shadow: 0 12px 30px rgba(0,0,0,.20);
+      animation: toast-in .2s ease;
+    }
+
+    @keyframes toast-in {
+      from { transform: translateY(8px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+
+    .select-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--ink);
+      background: #fff;
+      font: inherit;
+    }
+
+    .grade-help {
+      margin: 8px 0 18px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .module-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--navy);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .03em;
+    }
+
+    .module-transition {
+      padding: 50px clamp(24px, 7vw, 90px);
+      text-align: center;
+    }
+
+    .module-transition .transition-icon {
+      display: grid;
+      place-items: center;
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--green);
+      font-size: 2rem;
+      font-weight: 900;
+    }
+
+    .module-transition h1 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+    }
+
+    .module-transition p {
+      max-width: 700px;
+      margin: 10px auto;
+      color: var(--muted);
+    }
+
+    .transition-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 700px;
+      margin: 28px auto;
+    }
+
+    .transition-summary div {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fbfdff;
+    }
+
+    .transition-summary strong {
+      display: block;
+      color: var(--navy);
+      font-size: 1.2rem;
+    }
+
+    .transition-summary span {
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .copyright-note {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-left: 4px solid var(--gold);
+      color: #5d4a16;
+      background: #fff9e8;
+      font-size: .82rem;
+    }
+
+    @media (max-width: 900px) {
+      .intro-content, .test-layout { grid-template-columns: 1fr; }
+      .navigator-panel { position: static; }
+      .score-grid { grid-template-columns: 1fr 1fr; }
+      .analysis-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 9px 12px; }
+      .brand-subtitle { display: none; }
+      .tool-button { padding: 7px 9px; font-size: .78rem; }
+      .timer-box { min-width: 88px; padding: 5px 8px; }
+      .page-shell { width: min(100% - 16px, 1180px); margin-top: 14px; }
+      .intro-hero { padding: 32px 22px; }
+      .intro-content { padding: 24px 18px 32px; }
+      .info-grid { grid-template-columns: 1fr; }
+      .question-body { min-height: 420px; padding: 24px 18px; }
+      .question-statusbar, .question-footer { padding-left: 14px; padding-right: 14px; }
+      .question-footer { align-items: stretch; flex-direction: column; }
+      .footer-left, .footer-right { display: grid; grid-template-columns: 1fr 1fr; }
+      .navigator-panel { padding: 16px; }
+      .question-grid { grid-template-columns: repeat(6, 1fr); }
+      .score-grid { grid-template-columns: 1fr; }
+      .topic-row { grid-template-columns: 1fr; gap: 5px; }
+      .topic-score { text-align: left; }
+      .reference-grid { grid-template-columns: 1fr; }
+      .transition-summary { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .topbar, .results-actions, .tool-button, .modal-backdrop { display: none !important; }
+      body { background: #fff; }
+      .page-shell { width: 100%; margin: 0; }
+      .screen-card { border: 0; box-shadow: none; }
+      .review-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div id="brandMark" class="brand-mark">SAT</div>
+      <div>
+        <h1 id="brandTitle" class="brand-title">Grade 6–12 Math Practice</h1>
+        <p id="brandSubtitle" class="brand-subtitle">SAT-style timing · Grade-calibrated content</p>
+      </div>
+    </div>
+
+    <div class="header-tools">
+      <div id="timerBox" class="timer-box hidden" aria-live="polite">
+        <span class="timer-label">Time left</span>
+        <span id="timerValue" class="timer-value">35:00</span>
+      </div>
+      <button id="referenceButton" class="tool-button hidden" type="button">Reference</button>
+      <button id="calculatorButton" class="tool-button hidden" type="button">Calculator</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section id="introScreen" class="screen-card">
+      <div class="intro-hero">
+        <p class="eyebrow">Adaptive Math Practice</p>
+        <h1 id="introTitle">SAT-Style Math Practice for Grades 6–12</h1>
+        <p id="introDescription">Choose a grade level. The test uses the digital SAT Math structure while keeping the mathematical content within the selected grade's expected range.</p>
+      </div>
+
+      <div class="intro-content">
+        <div>
+          <div class="info-grid">
+            <div class="info-tile"><strong>44</strong><span>questions in 2 modules</span></div>
+            <div class="info-tile"><strong>70</strong><span>minutes total</span></div>
+            <div class="info-tile"><strong id="gradeInfoTile">Grade 6</strong><span>selected content level</span></div>
+          </div>
+
+          <div class="instructions">
+            <h2>Directions</h2>
+            <ol class="instruction-list">
+              <li>The test has two Math modules, each with 22 questions and 35 minutes.</li>
+              <li>Module 2 adjusts within the selected grade level based on Module 1 performance.</li>
+              <li>You may use the built-in calculator and grade-appropriate reference sheet throughout.</li>
+              <li>Use <strong>Mark for Review</strong> to revisit a question before leaving the current module.</li>
+              <li>Your work is saved in this browser while the test is in progress.</li>
+            </ol>
+            <p class="disclaimer">This is an independent educational practice tool. It is not affiliated with or endorsed by the College Board.</p>
+            <p class="copyright-note">All questions in this website are newly written SAT-style practice items. Official SAT questions are not reproduced.</p>
+          </div>
+        </div>
+
+        <aside class="start-panel">
+          <h2>Start your test</h2>
+          <label class="field-label" for="studentName">Student name (optional)</label>
+          <input id="studentName" class="text-input" type="text" maxlength="40" placeholder="Enter a name" autocomplete="name" />
+          <label class="field-label" for="gradeSelect">Grade level</label>
+          <select id="gradeSelect" class="select-input">
+            <option value="6">Grade 6</option>
+            <option value="7">Grade 7</option>
+            <option value="8">Grade 8</option>
+            <option value="9">Grade 9</option>
+            <option value="10">Grade 10</option>
+            <option value="11">Grade 11</option>
+            <option value="12">Grade 12</option>
+          </select>
+          <p id="gradeHelp" class="grade-help"></p>
+          <button id="startButton" class="primary-button wide-button" type="button">Start Grade 6 Test</button>
+          <button id="continueButton" class="secondary-button continue-button hidden" type="button">Continue Saved Test</button>
+          <p class="privacy-note">The name and answers stay only on this device. No data is sent anywhere.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="testScreen" class="test-layout hidden" aria-live="polite">
+      <article class="question-panel">
+        <div class="question-statusbar">
+          <div>
+            <span id="moduleChip" class="module-chip">Module 1 of 2</span>
+            <p id="questionCount" class="question-count">Question 1 of 22</p>
+          </div>
+          <span id="skillPill" class="skill-pill">Algebra</span>
+        </div>
+
+        <div class="question-body">
+          <div id="questionNumberBadge" class="question-number-badge">1</div>
+          <div id="questionText" class="question-text"></div>
+          <div id="answerArea"></div>
+        </div>
+
+        <footer class="question-footer">
+          <div class="footer-left">
+            <button id="markButton" class="secondary-button mark-button" type="button">☆ Mark for Review</button>
+          </div>
+          <div class="footer-right">
+            <button id="backButton" class="secondary-button" type="button">Back</button>
+            <button id="nextButton" class="primary-button" type="button">Next</button>
+          </div>
+        </footer>
+      </article>
+
+      <aside class="navigator-panel">
+        <h2>Question Navigator</h2>
+        <p>Select a number to move to that question.</p>
+
+        <div class="progress-track" aria-label="Answered question progress">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <div class="progress-label"><span>Answered</span><span id="progressText">0 / 22</span></div>
+
+        <div id="questionGrid" class="question-grid"></div>
+
+        <div class="legend">
+          <div class="legend-item"><span class="legend-dot"></span>Unanswered</div>
+          <div class="legend-item"><span class="legend-dot answered"></span>Answered</div>
+          <div class="legend-item"><span class="legend-dot review"></span>Review</div>
+        </div>
+
+        <button id="finishButton" class="danger-button wide-button" type="button">Finish Test</button>
+      </aside>
+    </section>
+
+    <section id="moduleScreen" class="screen-card hidden">
+      <div class="module-transition">
+        <div class="transition-icon">✓</div>
+        <p class="eyebrow" style="color:#1f67d2;">Module Complete</p>
+        <h1>Module 1 is finished</h1>
+        <p>Your Module 1 answers are now locked. Module 2 has been prepared at an appropriate level within your selected grade.</p>
+        <div class="transition-summary">
+          <div><strong id="transitionGrade">Grade 6</strong><span>content level</span></div>
+          <div><strong id="transitionAnswered">0 / 22</strong><span>questions answered</span></div>
+          <div><strong>35 min</strong><span>Module 2 time</span></div>
+        </div>
+        <button id="startModule2Button" class="primary-button" type="button">Start Module 2</button>
+      </div>
+    </section>
+
+    <section id="resultsScreen" class="screen-card hidden">
+      <div class="results-hero">
+        <h1 id="resultHeading">Test Complete</h1>
+        <p id="resultSubheading">Review your score, mistakes, and personalized practice below.</p>
+      </div>
+
+      <div class="results-content">
+        <div class="score-grid">
+          <div class="score-card primary"><span>Practice score</span><strong id="percentScore">0%</strong></div>
+          <div class="score-card"><span>Correct</span><strong id="correctScore">0 / 44</strong></div>
+          <div class="score-card"><span>Time used</span><strong id="timeUsed">0:00</strong></div>
+          <div class="score-card"><span>Performance band</span><strong id="performanceBand">—</strong></div>
+        </div>
+
+        <section class="result-section">
+          <h2>Performance by Content Area</h2>
+          <p class="section-note">Content areas combine related skills so the strengths and weaknesses are more reliable than judging a single question by itself.</p>
+          <div id="topicBreakdown"></div>
+        </section>
+
+        <section class="result-section">
+          <h2>Personalized Performance Analysis</h2>
+          <div id="analysisSummary" class="analysis-grid"></div>
+        </section>
+
+        <section class="result-section">
+          <h2>Questions to Fix</h2>
+          <p id="wrongQuestionSummary" class="wrong-summary"></p>
+          <div id="reviewList" class="review-list"></div>
+        </section>
+
+        <section class="result-section">
+          <h2>10-Question Targeted Practice</h2>
+          <p id="practiceIntro" class="section-note"></p>
+          <div id="practiceList" class="practice-list"></div>
+        </section>
+
+        <div class="results-actions">
+          <button id="printButton" class="secondary-button" type="button">Print Results & Practice</button>
+          <button id="restartButton" class="primary-button" type="button">Take Test Again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="referenceModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="referenceTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="referenceTitle">Math Reference</h2>
+        <button class="close-button" data-close="referenceModal" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="referenceGradeNote" class="section-note"></p>
+        <div id="referenceGrid" class="reference-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="calculatorModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="calculatorTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="calculatorTitle">Calculator</h2>
+        <button class="close-button" data-close="calculatorModal" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <input id="calculatorDisplay" class="calculator-display" type="text" inputmode="decimal" aria-label="Calculator display" placeholder="0" />
+        <div id="calculatorGrid" class="calculator-grid">
+          <button class="calc-key" data-calc="clear">C</button>
+          <button class="calc-key" data-calc="back">⌫</button>
+          <button class="calc-key operator" data-calc="(">(</button>
+          <button class="calc-key operator" data-calc=")">)</button>
+          <button class="calc-key" data-calc="7">7</button>
+          <button class="calc-key" data-calc="8">8</button>
+          <button class="calc-key" data-calc="9">9</button>
+          <button class="calc-key operator" data-calc="/">÷</button>
+          <button class="calc-key" data-calc="4">4</button>
+          <button class="calc-key" data-calc="5">5</button>
+          <button class="calc-key" data-calc="6">6</button>
+          <button class="calc-key operator" data-calc="*">×</button>
+          <button class="calc-key" data-calc="1">1</button>
+          <button class="calc-key" data-calc="2">2</button>
+          <button class="calc-key" data-calc="3">3</button>
+          <button class="calc-key operator" data-calc="-">−</button>
+          <button class="calc-key" data-calc="0">0</button>
+          <button class="calc-key" data-calc=".">.</button>
+          <button class="calc-key equals" data-calc="equals">=</button>
+          <button class="calc-key operator" data-calc="+">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="confirmTitle">Finish Test?</h2>
+        <button class="close-button" data-close="confirmModal" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage">Are you sure you want to submit your test?</p>
+        <div class="results-actions">
+          <button id="cancelFinishButton" class="secondary-button" type="button">Return to Test</button>
+          <button id="confirmFinishButton" class="danger-button" type="button">Submit Test</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script>
+    "use strict";
+
+    const MODULE_SECONDS = 35 * 60;
+    const QUESTIONS_PER_MODULE = 22;
+    const TOTAL_QUESTIONS = 44;
+    const STORAGE_KEY = "sat-style-math-grades-6-12-v3";
+
+    const DOMAIN_NAMES = [
+      "Algebra",
+      "Advanced Math",
+      "Problem-Solving and Data Analysis",
+      "Geometry and Trigonometry"
+    ];
+
+    const GRADE_PROFILES = {
+      6: {
+        summary: "Ratios, fractions, decimals, expressions, one-variable equations, area, volume, and introductory statistics.",
+        quotas: { "Algebra": 6, "Advanced Math": 2, "Problem-Solving and Data Analysis": 9, "Geometry and Trigonometry": 5 }
+      },
+      7: {
+        summary: "Proportional relationships, rational-number operations, equations, percent change, probability, circles, and scale drawings.",
+        quotas: { "Algebra": 7, "Advanced Math": 3, "Problem-Solving and Data Analysis": 7, "Geometry and Trigonometry": 5 }
+      },
+      8: {
+        summary: "Linear equations and functions, systems, exponents, scientific notation, transformations, the Pythagorean theorem, and bivariate data.",
+        quotas: { "Algebra": 8, "Advanced Math": 5, "Problem-Solving and Data Analysis": 4, "Geometry and Trigonometry": 5 }
+      },
+      9: {
+        summary: "Algebra I topics including linear models, systems, functions, exponents, sequences, introductory quadratics, and coordinate geometry.",
+        quotas: { "Algebra": 8, "Advanced Math": 7, "Problem-Solving and Data Analysis": 4, "Geometry and Trigonometry": 3 }
+      },
+      10: {
+        summary: "Algebra, quadratics, polynomial expressions, similarity, right-triangle trigonometry, circles, probability, and data modeling.",
+        quotas: { "Algebra": 7, "Advanced Math": 7, "Problem-Solving and Data Analysis": 4, "Geometry and Trigonometry": 4 }
+      },
+      11: {
+        summary: "SAT-level algebra and advanced math, functions, polynomial and rational expressions, exponential models, statistics, circles, and trigonometry.",
+        quotas: { "Algebra": 7, "Advanced Math": 7, "Problem-Solving and Data Analysis": 4, "Geometry and Trigonometry": 4 }
+      },
+      12: {
+        summary: "Full SAT-style coverage: algebra, nonlinear functions, advanced equations, data analysis, geometry, circles, and trigonometry.",
+        quotas: { "Algebra": 7, "Advanced Math": 7, "Problem-Solving and Data Analysis": 4, "Geometry and Trigonometry": 4 }
+      }
+    };
+
+    const DOMAIN_ADVICE = {
+      "Algebra": {
+        strength: "You can translate relationships into equations and work accurately with linear expressions.",
+        focus: "Practice isolating variables, checking signs, and connecting equations to tables, graphs, and contexts.",
+        strategy: "Write one equation from the information, solve in small steps, and substitute your answer back to check it."
+      },
+      "Advanced Math": {
+        strength: "You handle expressions and functions that require several connected algebraic steps.",
+        focus: "Review equivalent forms, exponent rules, functions, quadratics, and nonlinear equations at your grade level.",
+        strategy: "Identify the structure first: factor, distribute, substitute, or rewrite before calculating."
+      },
+      "Problem-Solving and Data Analysis": {
+        strength: "You reason well with rates, percentages, data, probability, and real-world quantities.",
+        focus: "Slow down on units, percent bases, sample size, and what a table or graph is actually measuring.",
+        strategy: "Label every quantity and unit, then decide whether the problem needs a rate, proportion, percent, or statistic."
+      },
+      "Geometry and Trigonometry": {
+        strength: "You use geometric relationships and formulas effectively.",
+        focus: "Review diagrams, units, angle relationships, coordinate geometry, and the formulas appropriate for your grade.",
+        strategy: "Mark known values on the diagram, choose one relationship, and keep units through the final step."
+      }
+    };
+
+    const REFERENCE_SETS = {
+      6: [
+        ["Rectangle", "Area = length × width<br>Perimeter = 2(length + width)"],
+        ["Triangle", "Area = ½ × base × height"],
+        ["Rectangular Prism", "Volume = length × width × height"],
+        ["Percent", "Percent = part ÷ whole × 100%"],
+        ["Mean", "Sum of values ÷ number of values"],
+        ["Conversions", "1 yard = 3 feet<br>1 foot = 12 inches"]
+      ],
+      7: [
+        ["Circle", "Circumference = 2πr<br>Area = πr²"],
+        ["Triangle", "Area = ½bh"],
+        ["Prism", "Volume = area of base × height"],
+        ["Percent Change", "change ÷ original × 100%"],
+        ["Probability", "favorable outcomes ÷ total outcomes"],
+        ["Scale", "drawing length ÷ actual length = scale factor"]
+      ],
+      8: [
+        ["Slope", "m = (y₂ − y₁) ÷ (x₂ − x₁)"],
+        ["Line", "y = mx + b"],
+        ["Pythagorean Theorem", "a² + b² = c²"],
+        ["Exponent Product", "aᵐ · aⁿ = aᵐ⁺ⁿ"],
+        ["Exponent Quotient", "aᵐ ÷ aⁿ = aᵐ⁻ⁿ"],
+        ["Scientific Notation", "a × 10ⁿ, where 1 ≤ |a| < 10"]
+      ],
+      9: [
+        ["Slope", "m = (y₂ − y₁) ÷ (x₂ − x₁)"],
+        ["Line", "y = mx + b"],
+        ["Distance", "d = √((x₂−x₁)² + (y₂−y₁)²)"],
+        ["Midpoint", "((x₁+x₂)/2, (y₁+y₂)/2)"],
+        ["Arithmetic Sequence", "aₙ = a₁ + (n−1)d"],
+        ["Quadratic Form", "y = ax² + bx + c"]
+      ],
+      10: [
+        ["Quadratic Formula", "x = (−b ± √(b²−4ac)) ÷ 2a"],
+        ["Pythagorean Theorem", "a² + b² = c²"],
+        ["Right-Triangle Trig", "sin θ = opposite/hypotenuse<br>cos θ = adjacent/hypotenuse<br>tan θ = opposite/adjacent"],
+        ["Circle", "C = 2πr<br>A = πr²"],
+        ["Similarity", "Corresponding side lengths are proportional"],
+        ["Probability", "P(A) = favorable outcomes ÷ total outcomes"]
+      ],
+      11: [
+        ["Quadratic Formula", "x = (−b ± √(b²−4ac)) ÷ 2a"],
+        ["Vertex Form", "y = a(x−h)² + k"],
+        ["Exponential Model", "y = a(b)ˣ"],
+        ["Circle Equation", "(x−h)² + (y−k)² = r²"],
+        ["Right-Triangle Trig", "sin θ = opp/hyp<br>cos θ = adj/hyp<br>tan θ = opp/adj"],
+        ["Slope", "m = (y₂ − y₁) ÷ (x₂ − x₁)"]
+      ],
+      12: [
+        ["Quadratic Formula", "x = (−b ± √(b²−4ac)) ÷ 2a"],
+        ["Vertex Form", "y = a(x−h)² + k"],
+        ["Exponential Model", "y = a(b)ˣ"],
+        ["Circle Equation", "(x−h)² + (y−k)² = r²"],
+        ["Right-Triangle Trig", "sin θ = opp/hyp<br>cos θ = adj/hyp<br>tan θ = opp/adj"],
+        ["Distance", "d = √((x₂−x₁)² + (y₂−y₁)²)"]
+      ]
+    };
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function pick(array) {
+      return array[randInt(0, array.length - 1)];
+    }
+
+    function shuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = randInt(0, i);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function round(value, places = 2) {
+      const factor = 10 ** places;
+      return Math.round((value + Number.EPSILON) * factor) / factor;
+    }
+
+    function gcd(a, b) {
+      let x = Math.abs(a);
+      let y = Math.abs(b);
+      while (y) [x, y] = [y, x % y];
+      return x || 1;
+    }
+
+    function fractionText(numerator, denominator) {
+      const divisor = gcd(numerator, denominator);
+      return `${numerator / divisor}/${denominator / divisor}`;
+    }
+
+    function uniqueStrings(values) {
+      return [...new Set(values.map(value => String(value)))];
+    }
+
+    function makeItem({ domain, skill, text, answerValue, answerText, distractors, steps, tip, numericEligible = true }) {
+      return {
+        domain,
+        skill,
+        text,
+        answerValue,
+        answerText: String(answerText ?? answerValue),
+        distractors: uniqueStrings(distractors || []),
+        steps,
+        explanation: steps.join(" "),
+        tip: tip || DOMAIN_ADVICE[domain].strategy,
+        numericEligible
+      };
+    }
+
+    function finalizeItem(item, responseType, difficulty, templateId) {
+      const useNumeric = responseType === "numeric" && item.numericEligible && Number.isFinite(Number(item.answerValue));
+      if (useNumeric) {
+        return {
+          domain: item.domain,
+          skill: item.skill,
+          type: "numeric",
+          text: `${item.text}<p class="numeric-instruction">Enter only the numerical value.</p>`,
+          answer: Number(item.answerValue),
+          displayAnswer: item.answerText,
+          explanation: item.explanation,
+          steps: item.steps,
+          tip: item.tip,
+          difficulty,
+          templateId
+        };
+      }
+
+      let options = uniqueStrings([item.answerText, ...item.distractors]);
+      let attempt = 1;
+      while (options.length < 4) {
+        const base = Number(item.answerValue);
+        const fallback = Number.isFinite(base) ? String(round(base + attempt, 3)) : `Option ${attempt}`;
+        options.push(fallback);
+        options = uniqueStrings(options);
+        attempt += 1;
+      }
+      options = shuffle(options.slice(0, 4));
+      return {
+        domain: item.domain,
+        skill: item.skill,
+        type: "choice",
+        text: item.text,
+        choices: options,
+        answer: options.indexOf(item.answerText),
+        displayAnswer: item.answerText,
+        explanation: item.explanation,
+        steps: item.steps,
+        tip: item.tip,
+        difficulty,
+        templateId
+      };
+    }
+
+    const TEMPLATES = [
+      {
+        id: "order-operations", level: 6, domain: "Advanced Math", numeric: true,
+        make(grade, difficulty) {
+          const b = randInt(3, 8 + difficulty * 2);
+          const c = randInt(2, 6 + difficulty);
+          const a = randInt(4, 18 + difficulty * 4);
+          const answer = a + b * c;
+          return makeItem({
+            domain: this.domain, skill: "Order of Operations",
+            text: `What is the value of <span class="math-display">${a} + ${b} × ${c}</span>?`,
+            answerValue: answer, answerText: answer,
+            distractors: [a + b + c, (a + b) * c, b * c - a],
+            steps: [`Multiply first: ${b} × ${c} = ${b * c}.`, `Then add ${a}: ${a} + ${b * c} = ${answer}.`]
+          });
+        }
+      },
+      {
+        id: "fraction-quantity", level: 6, domain: "Problem-Solving and Data Analysis", numeric: true,
+        make() {
+          const den = pick([3, 4, 5, 6, 8]);
+          const num = randInt(1, den - 1);
+          const unit = randInt(3, 12);
+          const whole = den * unit;
+          const answer = num * unit;
+          return makeItem({
+            domain: this.domain, skill: "Fractions",
+            text: `A container holds ${whole} cups of water. It is <span class="math-display">${num}/${den}</span> full. How many cups of water are in the container?`,
+            answerValue: answer, answerText: answer,
+            distractors: [whole - answer, whole / num, whole / den],
+            steps: [`Find one ${den}th of ${whole}: ${whole} ÷ ${den} = ${unit}.`, `Multiply by ${num}: ${unit} × ${num} = ${answer}.`]
+          });
+        }
+      },
+      {
+        id: "unit-rate", level: 6, domain: "Problem-Solving and Data Analysis", numeric: true,
+        make(grade, difficulty) {
+          const units = randInt(3, 8 + difficulty);
+          const rate = randInt(4, 15 + grade);
+          const total = units * rate;
+          return makeItem({
+            domain: this.domain, skill: "Unit Rate",
+            text: `${units} identical notebooks cost $${total}. What is the cost, in dollars, of 1 notebook?`,
+            answerValue: rate, answerText: `$${rate}`,
+            distractors: [`$${total - units}`, `$${units}`, `$${total + units}`],
+            steps: [`Divide the total cost by the number of notebooks: ${total} ÷ ${units} = ${rate}.`, `The unit price is $${rate}.`]
+          });
+        }
+      },
+      {
+        id: "percent-of-number", level: 6, domain: "Problem-Solving and Data Analysis", numeric: true,
+        make(grade, difficulty) {
+          const percent = pick(difficulty === 1 ? [10, 20, 25, 50] : [15, 30, 35, 40, 60, 75]);
+          const baseUnit = percent === 15 || percent === 35 ? 20 : 4;
+          const whole = baseUnit * randInt(5, 20 + grade);
+          const answer = whole * percent / 100;
+          return makeItem({
+            domain: this.domain, skill: "Percent",
+            text: `What is ${percent}% of ${whole}?`,
+            answerValue: answer, answerText: answer,
+            distractors: [whole - answer, whole * (percent / 10), percent + whole / 10],
+            steps: [`Convert ${percent}% to ${percent / 100}.`, `Multiply: ${whole} × ${percent / 100} = ${answer}.`]
+          });
+        }
+      },
+      {
+        id: "one-step-equation", level: 6, domain: "Algebra", numeric: true,
+        make(grade, difficulty) {
+          const x = randInt(3, 18 + grade);
+          const a = randInt(3, 16 + difficulty * 3);
+          const total = x + a;
+          return makeItem({
+            domain: this.domain, skill: "One-Variable Equations",
+            text: `What value of <em>x</em> satisfies <span class="math-display">x + ${a} = ${total}</span>?`,
+            answerValue: x, answerText: x,
+            distractors: [total + a, a - x, total],
+            steps: [`Subtract ${a} from both sides.`, `x = ${total} − ${a} = ${x}.`]
+          });
+        }
+      },
+      {
+        id: "two-step-equation", level: 6, domain: "Algebra", numeric: true,
+        make(grade, difficulty) {
+          const x = randInt(2, 12 + difficulty * 4);
+          const coefficient = randInt(2, 6 + Math.floor(grade / 3));
+          const constant = randInt(2, 12 + difficulty * 3);
+          const total = coefficient * x + constant;
+          return makeItem({
+            domain: this.domain, skill: "Two-Step Equations",
+            text: `What value of <em>x</em> satisfies <span class="math-display">${coefficient}x + ${constant} = ${total}</span>?`,
+            answerValue: x, answerText: x,
+            distractors: [round(total / coefficient, 2), x + constant, total - constant],
+            steps: [`Subtract ${constant}: ${coefficient}x = ${total - constant}.`, `Divide by ${coefficient}: x = ${x}.`]
+          });
+        }
+      },
+      {
+        id: "distributive-expression", level: 6, domain: "Advanced Math", numeric: false,
+        make(grade, difficulty) {
+          const a = randInt(2, 6 + difficulty);
+          const b = randInt(2, 9 + grade);
+          return makeItem({
+            domain: this.domain, skill: "Equivalent Expressions",
+            text: `Which expression is equivalent to <span class="math-display">${a}(x + ${b})</span>?`,
+            answerValue: 0, answerText: `${a}x + ${a * b}`,
+            distractors: [`${a}x + ${b}`, `${a + 1}x + ${a * b}`, `${a * b}x + ${a}`],
+            steps: [`Distribute ${a} to both terms.`, `${a}·x = ${a}x and ${a}·${b} = ${a * b}.`, `The equivalent expression is ${a}x + ${a * b}.`],
+            numericEligible: false
+          });
+        }
+      },
+      {
+        id: "ratio-table", level: 6, domain: "Problem-Solving and Data Analysis", numeric: true,
+        make() {
+          const a = randInt(2, 7);
+          const b = randInt(3, 10);
+          const factor = randInt(2, 8);
+          const known = a * factor;
+          const answer = b * factor;
+          return makeItem({
+            domain: this.domain, skill: "Equivalent Ratios",
+            text: `The ratio of red beads to blue beads is ${a}:${b}. If there are ${known} red beads, how many blue beads are there?`,
+            answerValue: answer, answerText: answer,
+            distractors: [known + b, b * (factor - 1), known * b],
+            steps: [`${a} was multiplied by ${factor} to get ${known}.`, `Multiply ${b} by the same factor: ${b} × ${factor} = ${answer}.`]
+          });
+        }
+      },
+      {
+        id: "mean-missing", level: 6, domain: "Problem-Solving and Data Analysis", numeric: true,
+        make(grade, difficulty) {
+          const count = difficulty === 1 ? 4 : 5;
+          const mean = randInt(8, 20 + grade);
+          const values = Array.from({ length: count - 1 }, () => randInt(5, mean + 8));
+          const answer = mean * count - values.reduce((sum, value) => sum + value, 0);
+          if (answer < 1) return this.make(grade, difficulty);
+          return makeItem({
+            domain: this.domain, skill: "Mean",
+            text: `The mean of ${count} numbers is ${mean}. ${count - 1} of the numbers are ${values.join(", ")}. What is the remaining number?`,
+            answerValue: answer, answerText: answer,
+            distractors: [mean * count, answer + mean, Math.abs(answer - mean)],
+            steps: [`The total of all ${count} numbers is ${mean} × ${count} = ${mean * count}.`, `The known numbers total ${values.reduce((s, v) => s + v, 0)}.`, `Subtract to find the missing number: ${mean * count} − ${values.reduce((s, v) => s + v, 0)} = ${answer}.`]
+          });
+        }
+      },
+      {
+        id: "rectangle", level: 6, domain: "Geometry and Trigonometry", numeric: true,
+        make(grade, difficulty) {
+          const length = randInt(6, 18 + grade);
+          const width = randInt(3, Math.max(4, length - 2));
+          const asksArea = difficulty !== 1 || Math.random() > 0.35;
+          const answer = asksArea ? length * width : 2 * (length + width);
+          return makeItem({
+            domain: this.domain, skill: asksArea ? "Area" : "Perimeter",
+            text: `A rectangle has length ${length} units and width ${width} units. What is its ${asksArea ? "area" : "perimeter"}?`,
+            answerValue: answer, answerText: answer,
+            distractors: [length + width, 2 * length + width, asksArea ? 2 * (length + width) : length * width],
+            steps: asksArea
+              ? [`Use area = length × width.`, `${length} × ${width} = ${answer} square units.`]
+              : [`Use perimeter = 2(length + width).`, `2(${length} + ${width}) = ${answer} units.`]
+          });
+        }
+      },
+      {
+        id: "rectangular-prism", level: 6, domain: "Geometry and Trigonometry", numeric: true,
+        make() {
+          const l = randInt(3, 10);
+          const w = randInt(2, 8);
+          const h = randInt(2, 7);
+          const answer = l * w * h;
+          return makeItem({
+            domain: this.domain, skill: "Volume",
+            text: `A rectangular prism has dimensions ${l}, ${w}, and ${h} units. What is its volume?`,
+            answerValue: answer, answerText: answer,
+            distractors: [l * w + h, 2 * (l + w + h), l + w + h],
+            steps: [`Use V = length × width × height.`, `${l} × ${w} × ${h} = ${answer} cubic units.`]
+          });
+        }
+      },
+      {
+        id: "coordinate-distance", level: 6, domain: "Geometry and Trigonometry", numeric: true,
+        make() {
+          const horizontal = Math.random() > 0.5;
+          const fixed = randInt(-6, 6);
+          const start = randInt(-8, 2);
+          const distance = randInt(3, 11);
+          const end = start + distance;
+          const p1 = horizontal ? `(${start}, ${fixed})` : `(${fixed}, ${start})`;
+          const p2 = horizontal ? `(${end}, ${fixed})` : `(${fixed}, ${end})`;
+          return makeItem({
+            domain: this.domain, skill: "Coordinate Plane",
+            text: `What is the distance between the points ${p1} and ${p2} on the coordinate plane?`,
+            answerValue: distance, answerText: distance,
+            distractors: [Math.abs(start + end), distance + 1, Math.abs(fixed - start)],
+            steps: [`The points share the same ${horizontal ? "y" : "x"}-coordinate, so the distance is the absolute difference of the other coordinates.`, `|${end} − (${start})| = ${distance}.`]
+          });
+        }
+      },
+      {
+        id: "simple-probability", level: 6, domain: "Problem-Solving and Data Analysis", numeric: false,
+        make() {
+          const red = randInt(2, 7);
+          const blue = randInt(2, 7);
+          const green = randInt(1, 5);
+          const total = red + blue + green;
+          const g = gcd(red, total);
+          const correct = `${red / g}/${total / g}`;
+          return makeItem({
+            domain: this.domain, skill: "Probability",
+            text: `A bag contains ${red} red, ${blue} blue, and ${green} green marbles. One marble is selected at random. What is the probability that it is red?`,
+            answerValue: red / total, answerText: correct,
+            distractors: [fractionText(blue, total), fractionText(red, blue + green), fractionText(green, total)],
+            steps: [`There are ${total} marbles total.`, `There are ${red} favorable outcomes.`, `Probability = ${red}/${total} = ${correct}.`],
+            numericEligible: false
+          });
+        }
+      },
+      {
+        id: "inequality-context", level: 6, domain: "Algebra", numeric: true,
+        make(grade, difficulty) {
+          const price = randInt(3, 9 + difficulty);
+          const budget = price * randInt(5, 14) + randInt(0, price - 1);
+          const answer = Math.floor(budget / price);
+          return makeItem({
+            domain: this.domain, skill: "Inequalities",
+            text: `Each ticket costs $${price}. A student has at most $${budget}. What is the greatest number of tickets the student can buy?`,
+            answerValue: answer, answerText: answer,
+            distractors: [answer + 1, budget - price, Math.ceil(budget / price)],
+            steps: [`The number of tickets n must satisfy ${price}n ≤ ${budget}.`, `Divide: n ≤ ${round(budget / price, 2)}.`, `The greatest whole number possible is ${answer}.`]
+          });
+        }
+      },
+      {
+        id: "proportion", level: 7, domain: "Algebra", numeric: true,
+        make(grade, difficulty) {
+          const a = randInt(2, 8);
+          const b = randInt(3, 12);
+          const multiplier = randInt(2, 9 + difficulty);
+          const c = a * multiplier;
+          const answer = b * multiplier;
+          return makeItem({
+            domain: this.domain, skill: "Proportional Relationships",
+            text: `Solve the proportion <span class="math-display">${a}/${b} = ${c}/x</span>.`,
+            answerValue: answer, answerText: answer,
+            distractors: [c * b / (a + 1), c + b, c * a / b],
+            steps: [`Cross-multiply: ${a}x = ${b} × ${c} = ${b * c}.`, `Divide by ${a}: x = ${answer}.`]
+          });
+        }
+      },
+      {
+        id: "percent-change", level: 7, domain: "Problem-Solving and Data Analysis", numeric: true,
+        make(grade, difficulty) {
+          const original = randInt(4, 14) * 10;
+          const pct = pick([10, 20, 25, 30, 40]);
+          const increase = Math.random() > 0.35;
+          const newValue = increase ? original * (1 + pct / 100) : original * (1 - pct / 100);
+          return makeItem({
+            domain: this.domain, skill: "Percent Change",
+            text: `A quantity changes from ${original} to ${newValue}. What is the percent ${increase ? "increase" : "decrease"}?`,
+            answerValue: pct, answerText: `${pct}%`,
+            distractors: [`${Math.abs(newValue - original)}%`, `${100 - pct}%`, `${pct + 10}%`],
+            steps: [`The change is |${newValue} − ${original}| = ${Math.abs(newValue - original)}.`, `Divide by the original: ${Math.abs(newValue - original)} ÷ ${original} = ${pct / 100}.`, `Convert to a percent: ${pct}%.`]
+          });
+        }
+      },
+      {
+        id: "rational-operation", level: 7, domain: "Advanced Math", numeric: true,
+        make(grade, difficulty) {
+          const a = randInt(-12, -3);
+          const b = randInt(4, 15);
+          const c = randInt(2, 8);
+          const answer = a + b - c;
+          return makeItem({
+            domain: this.domain, skill: "Rational Numbers",
+            text: `What is the value of <span class="math-display">${a} + ${b} − ${c}</span>?`,
+            answerValue: answer, answerText: answer,
+            distractors: [Math.abs(a) + b - c, a + b + c, -(Math.abs(a) + b - c)],
+            steps: [`Combine ${a} and ${b}: ${a + b}.`, `Then subtract ${c}: ${a + b} − ${c} = ${answer}.`]
+          });
+        }
+      },
+      {
+        id: "circle-measure", level: 7, domain: "Geometry and Trigonometry", numeric: true,
+        make(grade, difficulty) {
+          const radius = randInt(2, 10);
+          const circumference = difficulty === 1 || Math.random() > 0.5;
+          const coefficient = circumference ? 2 * radius : radius * radius;
+          return makeItem({
+            domain: this.domain, skill: circumference ? "Circumference" : "Area of a Circle",
+            text: `A circle has radius ${radius}. What is its ${circumference ? "circumference" : "area"} in terms of π?`,
+            answerValue: coefficient, answerText: `${coefficient}π`,
+            distractors: [`${radius}π`, `${2 * radius * radius}π`, `${radius + radius}π`],
+            steps: circumference
+              ? [`Use C = 2πr.`, `C = 2π(${radius}) = ${coefficient}π.`]
+              : [`Use A = πr².`, `A = π(${radius})² = ${coefficient}π.`],
+            numericEligible: false
+          });
+        }
+      },
+      {
+        id: "scale-drawing", level: 7, domain: "Geometry and Trigonometry", numeric: true,
+        make() {
+          const scale = randInt(2, 8);
+          const drawing = randInt(3, 12);
+          const answer = scale * drawing;
+          return makeItem({
+            domain: this.domain, skill: "Scale Drawings",
+            text: `On a scale drawing, 1 inch represents ${scale} feet. A wall is ${drawing} inches long on the drawing. What is the actual length, in feet?`,
+            answerValue: answer, answerText: answer,
+            distractors: [drawing + scale, drawing / scale, answer + scale],
+            steps: [`Multiply the drawing length by the scale: ${drawing} × ${scale}.`, `The actual length is ${answer} feet.`]
+          });
+        }
+      },
+      {
+        id: "compound-probability", level: 7, domain: "Problem-Solving and Data Analysis", numeric: false,
+        make() {
+          const red = randInt(2, 5);
+          const blue = randInt(2, 5);
+          const total = red + blue;
+          const numerator = red * blue;
+          const denominator = total * total;
+          const correct = fractionText(numerator, denominator);
+          return makeItem({
+            domain: this.domain, skill: "Compound Probability",
+            text: `A spinner has ${red} equal red sections and ${blue} equal blue sections. It is spun twice. What is the probability of red first and blue second?`,
+            answerValue: numerator / denominator, answerText: correct,
+            distractors: [fractionText(red, total), fractionText(blue, total), fractionText(red + blue, denominator)],
+            steps: [`P(red) = ${red}/${total}.`, `P(blue) = ${blue}/${total}.`, `Multiply: (${red}/${total})(${blue}/${total}) = ${correct}.`],
+            numericEligible: false
+          });
+        }
+      },
+      {
+        id: "multi-step-equation", level: 7, domain: "Algebra", numeric: true,
+        make(grade, difficulty) {
+          const x = randInt(2, 14 + difficulty * 3);
+          const a = randInt(2, 6);
+          const b = randInt(2, 9);
+          const c = a * (x + b);
+          return makeItem({
+            domain: this.domain, skill: "Multi-Step Equations",
+            text: `What value of <em>x</em> satisfies <span class="math-display">${a}(x + ${b}) = ${c}</span>?`,
+            answerValue: x, answerText: x,
+            distractors: [c / a, x + b, c - b],
+            steps: [`Divide both sides by ${a}: x + ${b} = ${c / a}.`, `Subtract ${b}: x = ${x}.`]
+          });
+        }
+      },
+      {
+        id: "slope-points", level: 8, domain: "Algebra", numeric: true,
+        make(grade, difficulty) {
+          const slope = pick([-3, -2, -1, 1, 2, 3, 4]);
+          const x1 = randInt(-4, 3);
+          const dx = randInt(1, 4);
+          const x2 = x1 + dx;
+          const y1 = randInt(-6, 6);
+          const y2 = y1 + slope * dx;
+          return makeItem({
+            domain: this.domain, skill: "Slope",
+            text: `What is the slope of the line through <span class="math-display">(${x1}, ${y1})</span> and <span class="math-display">(${x2}, ${y2})</span>?`,
+            answerValue: slope, answerText: slope,
+            distractors: [-slope, round(dx / (y2 - y1 || 1), 2), y2 - y1],
+            steps: [`Use m = (y₂ − y₁)/(x₂ − x₁).`, `m = (${y2} − ${y1})/(${x2} − ${x1}) = ${y2 - y1}/${dx} = ${slope}.`]
+          });
+        }
+      },
+      {
+        id: "line-equation", level: 8, domain: "Algebra", numeric: false,
+        make() {
+          const m = pick([-3, -2, 2, 3, 4]);
+          const b = randInt(-7, 8);
+          const x = randInt(1, 5);
+          const y = m * x + b;
+          const sign = b >= 0 ? `+ ${b}` : `− ${Math.abs(b)}`;
+          return makeItem({
+            domain: this.domain, skill: "Linear Functions",
+            text: `Which equation represents a line with slope ${m} that passes through the point (${x}, ${y})?`,
+            answerValue: 0, answerText: `y = ${m}x ${sign}`,
+            distractors: [`y = ${b}x + ${m}`, `y = ${-m}x ${sign}`, `y = ${m}x ${b >= 0 ? `− ${b}` : `+ ${Math.abs(b)}`}`],
+            steps: [`Use y = mx + b with m = ${m}.`, `Substitute (${x}, ${y}): ${y} = ${m}(${x}) + b.`, `b = ${b}, so the equation is y = ${m}x ${sign}.`],
+            numericEligible: false
+          });
+        }
+      },
+      {
+        id: "linear-system", level: 8, domain: "Algebra", numeric: true,
+        make(grade, difficulty) {
+          const x = randInt(2, 10 + difficulty * 2);
+          const y = randInt(1, 9);
+          const sum = x + y;
+          const diff = x - y;
+          return makeItem({
+            domain: this.domain, skill: "Systems of Equations",
+            text: `The system <span class="math-display">x + y = ${sum}</span> and <span class="math-display">x − y = ${diff}</span> has solution (x, y). What is x?`,
+            answerValue: x, answerText: x,
+            distractors: [y, sum, diff],
+            steps: [`Add the equations: 2x = ${sum + diff}.`, `Divide by 2: x = ${x}.`]
+          });
+        }
+      },
+      {
+        id: "exponent-rules", level: 8, domain: "Advanced Math", numeric: false,
+        make(grade, difficulty) {
+          const a = randInt(2, 7);
+          const b = randInt(2, 7);
+          return makeItem({
+            domain: this.domain, skill: "Exponent Rules",
+            text: `Which expression is equivalent to <span class="math-display">x^${a} · x^${b}</span>?`,
+            answerValue: 0, answerText: `x^${a + b}`,
+            distractors: [`x^${a * b}`, `2x^${a + b}`, `x^${Math.abs(a - b)}`],
+            steps: [`When multiplying powers with the same base, add the exponents.`, `${a} + ${b} = ${a + b}, so the result is x^${a + b}.`],
+            numericEligible: false
+          });
+        }
+      },
+      {
+        id: "scientific-notation", level: 8, domain: "Advanced Math", numeric: false,
+        make(grade, difficulty) {
+          const coefficient = randInt(2, 9);
+          const power = randInt(3, 6 + difficulty);
+          const number = coefficient * 10 ** power;
+          return makeItem({
+            domain: this.domain, skill: "Scientific Notation",
+            text: `Which expression is equal to ${number.toLocaleString("en-US")}?`,
+            answerValue: 0, answerText: `${coefficient} × 10^${power}`,
+            distractors: [`${coefficient} × 10^${power - 1}`, `${coefficient * 10} × 10^${power}`, `${power} × 10^${coefficient}`],
+            steps: [`Move the decimal point so the leading number is ${coefficient}.`, `The decimal moves ${power} places, so the number is ${coefficient} × 10^${power}.`],
+            numericEligible: false
+          });
+        }
+      },
+      {
+        id: "pythagorean", level: 8, domain: "Geometry and Trigonometry", numeric: true,
+        make(grade, difficulty) {
+          const triples = [[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15]];
+          const [a,b,c] = pick(triples);
+          const askHyp = difficulty === 1 || Math.random() > 0.35;
+          return makeItem({
+            domain: this.domain, skill: "Pythagorean Theorem",
+            text: askHyp
+              ? `A right triangle has legs of length ${a} and ${b}. What is the length of its hypotenuse?`
+              : `A right triangle has hypotenuse ${c} and one leg ${a}. What is the length of the other leg?`,
+            answerValue: askHyp ? c : b, answerText: askHyp ? c : b,
+            distractors: [a + b, c - a, Math.abs(b - a)],
+            steps: askHyp
+              ? [`Use a² + b² = c².`, `${a}² + ${b}² = ${a*a + b*b} = ${c}².`, `c = ${c}.`]
+              : [`Use a² + b² = c².`, `b² = ${c}² − ${a}² = ${c*c - a*a}.`, `b = ${b}.`]
+          });
+        }
+      },
+      {
+        id: "function-value", level: 8, domain: "Advanced Math", numeric: true,
+        make(grade, difficulty) {
+          const a = randInt(2, 6 + difficulty);
+          const b = randInt(-8, 8);
+          const x = randInt(-4, 7);
+          const answer = a * x + b;
+          const sign = b >= 0 ? `+ ${b}` : `− ${Math.abs(b)}`;
+          return makeItem({
+            domain: this.domain, skill: "Function Evaluation",
+            text: `For <span class="math-display">f(x) = ${a}x ${sign}</span>, what is f(${x})?`,
+            answerValue: answer, answerText: answer,
+            distractors: [a + x + b, a * (x + b), x * x + b],
+            steps: [`Substitute x = ${x}.`, `f(${x}) = ${a}(${x}) ${b >= 0 ? `+ ${b}` : `− ${Math.abs(b)}`} = ${answer}.`]
+          });
+        }
+      },
+      {
+        id: "linear-model", level: 8, domain: "Problem-Solving and Data Analysis", numeric: true,
+        make(grade, difficulty) {
+          const start = randInt(5, 30);
+          const rate = randInt(2, 9 + difficulty);
+          const time = randInt(3, 12);
+          const answer = start + rate * time;
+          return makeItem({
+            domain: this.domain, skill: "Linear Models",
+            text: `A tank contains ${start} liters of water and fills at ${rate} liters per minute. How many liters are in the tank after ${time} minutes?`,
+            answerValue: answer, answerText: answer,
+            distractors: [rate * time, start + rate + time, start * time + rate],
+            steps: [`Added water = ${rate} × ${time} = ${rate * time}.`, `Add the starting amount: ${start} + ${rate * time} = ${answer}.`]
+          });
+        }
+      },
+      {
+        id: "system-context", level: 9, domain: "Algebra", numeric: true,
+        make(grade, difficulty) {
+          const adult = randInt(8, 15);
+          const child = randInt(3, 7);
+          const adults = randInt(2, 8);
+          const children = randInt(3, 10);
+          const totalTickets = adults + children;
+          const totalCost = adult * adults + child * children;
+          return makeItem({
+            domain: this.domain, skill: "Systems in Context",
+            text: `Adult tickets cost $${adult} and child tickets cost $${child}. A group buys ${totalTickets} tickets for $${totalCost}. How many adult tickets were purchased?`,
+            answerValue: adults, answerText: adults,
+            distractors: [children, totalTickets, round(totalCost / adult, 1)],
+            steps: [`Let a be adult tickets and c be child tickets. Then a + c = ${totalTickets}.`, `Also ${adult}a + ${child}c = ${totalCost}.`, `Substitute c = ${totalTickets} − a and solve to get a = ${adults}.`]
+          });
+        }
+      },
+      {
+        id: "arithmetic-sequence", level: 9, domain: "Advanced Math", numeric: true,
+        make(grade, difficulty) {
+          const first = randInt(2, 15);
+          const d = randInt(2, 8 + difficulty);
+          const n = randInt(6, 14);
+          const answer = first + (n - 1) * d;
+          return makeItem({
+            domain: this.domain, skill: "Arithmetic Sequences",
+            text: `An arithmetic sequence begins ${first}, ${first + d}, ${first + 2*d}, ... What is the ${n}th term?`,
+            answerValue: answer, answerText: answer,
+            distractors: [first + n * d, n * d, answer - d],
+            steps: [`Use aₙ = a₁ + (n − 1)d.`, `a${n} = ${first} + (${n} − 1)(${d}) = ${answer}.`]
+          });
+        }
+      },
+      {
+        id: "quadratic-roots", level: 9, domain: "Advanced Math", numeric: true,
+        make(grade, difficulty) {
+          const r1 = randInt(1, 8);
+          const r2 = randInt(1, 8);
+          const sum = r1 + r2;
+          const product = r1 * r2;
+          const askLarger = Math.random() > 0.5;
+          const answer = askLarger ? Math.max(r1, r2) : Math.min(r1, r2);
+          return makeItem({
+            domain: this.domain, skill: "Quadratic Equations",
+            text: `The equation <span class="math-display">x² − ${sum}x + ${product} = 0</span> has two solutions. What is the ${askLarger ? "larger" : "smaller"} solution?`,
+            answerValue: answer, answerText: answer,
+            distractors: [sum, product, askLarger ? Math.min(r1,r2) : Math.max(r1,r2)],
+            steps: [`Factor: x² − ${sum}x + ${product} = (x − ${r1})(x − ${r2}).`, `The solutions are ${r1} and ${r2}.`, `The ${askLarger ? "larger" : "smaller"} solution is ${answer}.`]
+          });
+        }
+      },
+      {
+        id: "exponential-growth", level: 9, domain: "Advanced Math", numeric: true,
+        make(grade, difficulty) {
+          const start = randInt(2, 9) * 10;
+          const factor = pick([2, 3]);
+          const periods = difficulty === 1 ? 2 : randInt(2, 4);
+          const answer = start * factor ** periods;
+          return makeItem({
+            domain: this.domain, skill: "Exponential Growth",
+            text: `A quantity starts at ${start} and is multiplied by ${factor} each period. What is its value after ${periods} periods?`,
+            answerValue: answer, answerText: answer,
+            distractors: [start + factor * periods, start * factor * periods, start * factor ** (periods - 1)],
+            steps: [`Use ${start}(${factor})^${periods}.`, `${factor}^${periods} = ${factor ** periods}.`, `${start} × ${factor ** periods} = ${answer}.`]
+          });
+        }
+      },
+      {
+        id: "absolute-value", level: 9, domain: "Algebra", numeric: true,
+        make(grade, difficulty) {
+          const center = randInt(-6, 6);
+          const distance = randInt(2, 10);
+          const larger = center + distance;
+          return makeItem({
+            domain: this.domain, skill: "Absolute Value Equations",
+            text: `The equation <span class="math-display">|x − (${center})| = ${distance}</span> has two solutions. What is the larger solution?`,
+            answerValue: larger, answerText: larger,
+            distractors: [center - distance, distance - center, center],
+            steps: [`The distance from x to ${center} is ${distance}.`, `The two solutions are ${center} − ${distance} and ${center} + ${distance}.`, `The larger solution is ${larger}.`]
+          });
+        }
+      },
+      {
+        id: "midpoint", level: 9, domain: "Geometry and Trigonometry", numeric: false,
+        make() {
+          const x1 = randInt(-8, 2) * 2;
+          const y1 = randInt(-6, 3) * 2;
+          const x2 = x1 + randInt(2, 8) * 2;
+          const y2 = y1 + randInt(2, 7) * 2;
+          const mx = (x1 + x2) / 2;
+          const my = (y1 + y2) / 2;
+          const correct = `(${mx}, ${my})`;
+          return makeItem({
+            domain: this.domain, skill: "Midpoint",
+            text: `What is the midpoint of the segment with endpoints (${x1}, ${y1}) and (${x2}, ${y2})?`,
+            answerValue: 0, answerText: correct,
+            distractors: [`(${x2-x1}, ${y2-y1})`, `(${x1+x2}, ${y1+y2})`, `(${my}, ${mx})`],
+            steps: [`Average the x-coordinates: (${x1} + ${x2})/2 = ${mx}.`, `Average the y-coordinates: (${y1} + ${y2})/2 = ${my}.`, `The midpoint is ${correct}.`],
+            numericEligible: false
+          });
+        }
+      },
+      {
+        id: "data-prediction", level: 9, domain: "Problem-Solving and Data Analysis", numeric: true,
+        make(grade, difficulty) {
+          const slope = randInt(2, 8);
+          const intercept = randInt(5, 25);
+          const x = randInt(6, 15);
+          const answer = slope * x + intercept;
+          return makeItem({
+            domain: this.domain, skill: "Data Models",
+            text: `A line of best fit for a data set is <span class="math-display">y = ${slope}x + ${intercept}</span>. What value of y does the model predict when x = ${x}?`,
+            answerValue: answer, answerText: answer,
+            distractors: [slope + x + intercept, slope * (x + intercept), answer - intercept],
+            steps: [`Substitute x = ${x}.`, `y = ${slope}(${x}) + ${intercept} = ${answer}.`]
+          });
+        }
+      },
+      {
+        id: "quadratic-vertex", level: 10, domain: "Advanced Math", numeric: false,
+        make(grade, difficulty) {
+          const h = randInt(-5, 6);
+          const k = randInt(-8, 10);
+          const sign = h >= 0 ? `− ${h}` : `+ ${Math.abs(h)}`;
+          return makeItem({
+            domain: this.domain, skill: "Quadratic Functions",
+            text: `What is the vertex of <span class="math-display">y = (x ${sign})² ${k >= 0 ? `+ ${k}` : `− ${Math.abs(k)}`}</span>?`,
+            answerValue: 0, answerText: `(${h}, ${k})`,
+            distractors: [`(${-h}, ${k})`, `(${h}, ${-k})`, `(${-h}, ${-k})`],
+            steps: [`Vertex form is y = (x − h)² + k.`, `Here h = ${h} and k = ${k}.`, `The vertex is (${h}, ${k}).`],
+            numericEligible: false
+          });
+        }
+      },
+      {
+        id: "quadratic-formula", level: 10, domain: "Advanced Math", numeric: true,
+        make(grade, difficulty) {
+          const r1 = randInt(-6, -1);
+          const r2 = randInt(1, 8);
+          const sum = r1 + r2;
+          const product = r1 * r2;
+          const b = -sum;
+          const textB = b >= 0 ? `+ ${b}x` : `− ${Math.abs(b)}x`;
+          return makeItem({
+            domain: this.domain, skill: "Quadratic Equations",
+            text: `What is the positive solution of <span class="math-display">x² ${textB} ${product >= 0 ? `+ ${product}` : `− ${Math.abs(product)}`} = 0</span>?`,
+            answerValue: r2, answerText: r2,
+            distractors: [r1, Math.abs(product), Math.abs(sum)],
+            steps: [`The expression factors as (x − ${r1})(x − ${r2}) with signs interpreted from the roots.`, `The solutions are ${r1} and ${r2}.`, `The positive solution is ${r2}.`]
+          });
+        }
+      },
+      {
+        id: "similar-triangles", level: 10, domain: "Geometry and Trigonometry", numeric: true,
+        make() {
+          const scale = randInt(2, 5);
+          const small = randInt(3, 10);
+          const large = small * scale;
+          const otherSmall = randInt(4, 12);
+          const answer = otherSmall * scale;
+          return makeItem({
+            domain: this.domain, skill: "Similarity",
+            text: `Two triangles are similar. A side of length ${small} in the smaller triangle corresponds to a side of length ${large} in the larger triangle. If another side of the smaller triangle is ${otherSmall}, what is the corresponding side in the larger triangle?`,
+            answerValue: answer, answerText: answer,
+            distractors: [otherSmall + scale, otherSmall / scale, large + otherSmall],
+            steps: [`The scale factor is ${large} ÷ ${small} = ${scale}.`, `Multiply the corresponding smaller side: ${otherSmall} × ${scale} = ${answer}.`]
+          });
+        }
+      },
+      {
+        id: "right-trig", level: 10, domain: "Geometry and Trigonometry", numeric: false,
+        make(grade, difficulty) {
+          const triples = [[3,4,5],[5,12,13],[8,15,17]];
+          const [opp, adj, hyp] = pick(triples);
+          return makeItem({
+            domain: this.domain, skill: "Right-Triangle Trigonometry",
+            text: `In a right triangle, relative to angle θ, the opposite side is ${opp} and the hypotenuse is ${hyp}. What is sin θ?`,
+            answerValue: opp / hyp, answerText: fractionText(opp, hyp),
+            distractors: [fractionText(adj, hyp), fractionText(opp, adj), fractionText(hyp, opp)],
+            steps: [`sin θ = opposite/hypotenuse.`, `sin θ = ${opp}/${hyp}.`],
+            numericEligible: false
+          });
+        }
+      },
+      {
+        id: "circle-arc", level: 10, domain: "Geometry and Trigonometry", numeric: true,
+        make(grade, difficulty) {
+          const degrees = pick([60, 90, 120, 180]);
+          const radius = randInt(3, 10);
+          const coefficient = round((degrees / 360) * 2 * radius, 3);
+          return makeItem({
+            domain: this.domain, skill: "Arc Length",
+            text: `A circle has radius ${radius}. What is the length of an arc with central angle ${degrees}°, in terms of π?`,
+            answerValue: coefficient, answerText: `${coefficient}π`,
+            distractors: [`${round(degrees / 360 * radius * radius, 3)}π`, `${2 * radius}π`, `${degrees * radius}π`],
+            steps: [`Arc length = (${degrees}/360)(2πr).`, `= (${degrees}/360)(2π·${radius}) = ${coefficient}π.`],
+            numericEligible: false
+          });
+        }
+      },
+      {
+        id: "conditional-probability", level: 10, domain: "Problem-Solving and Data Analysis", numeric: true,
+        make(grade, difficulty) {
+          const group = randInt(20, 50);
+          const favorable = randInt(5, group - 5);
+          const percent = round(favorable / group * 100, 1);
+          return makeItem({
+            domain: this.domain, skill: "Conditional Probability",
+            text: `Among ${group} students who participate in a school club, ${favorable} play an instrument. What percent of the club students play an instrument?`,
+            answerValue: percent, answerText: `${percent}%`,
+            distractors: [`${favorable}%`, `${round((group-favorable)/group*100,1)}%`, `${round(group/favorable,1)}%`],
+            steps: [`Use the club students as the condition, so the denominator is ${group}.`, `${favorable}/${group} × 100 = ${percent}%.`]
+          });
+        }
+      },
+      {
+        id: "polynomial-product", level: 10, domain: "Advanced Math", numeric: false,
+        make(grade, difficulty) {
+          const a = randInt(1, 7);
+          const b = randInt(1, 7);
+          return makeItem({
+            domain: this.domain, skill: "Polynomial Expressions",
+            text: `Which expression is equivalent to <span class="math-display">(x + ${a})(x + ${b})</span>?`,
+            answerValue: 0, answerText: `x² + ${a+b}x + ${a*b}`,
+            distractors: [`x² + ${a*b}x + ${a+b}`, `x² + ${a+b}`, `x² + ${a*b}`],
+            steps: [`Multiply each term: x·x, x·${b}, ${a}·x, and ${a}·${b}.`, `Combine the middle terms: ${b}x + ${a}x = ${a+b}x.`, `The result is x² + ${a+b}x + ${a*b}.`],
+            numericEligible: false
+          });
+        }
+      },
+      {
+        id: "linear-parameter", level: 10, domain: "Algebra", numeric: true,
+        make(grade, difficulty) {
+          const x = randInt(2, 9);
+          const y = randInt(10, 40);
+          const b = randInt(-8, 8);
+          const a = (y - b) / x;
+          if (!Number.isInteger(a) || a === 0) return this.make(grade, difficulty);
+          return makeItem({
+            domain: this.domain, skill: "Linear Parameters",
+            text: `The point (${x}, ${y}) lies on the line <span class="math-display">y = ax ${b >= 0 ? `+ ${b}` : `− ${Math.abs(b)}`}</span>. What is the value of a?`,
+            answerValue: a, answerText: a,
+            distractors: [y - b, round(y / x, 2), b],
+            steps: [`Substitute x = ${x} and y = ${y}.`, `${y} = ${a}(${x}) ${b >= 0 ? `+ ${b}` : `− ${Math.abs(b)}`}.`, `Solving gives a = ${a}.`]
+          });
+        }
+      },
+      {
+        id: "rational-equation", level: 11, domain: "Advanced Math", numeric: true,
+        make(grade, difficulty) {
+          const x = randInt(2, 10);
+          const shift = randInt(1, 5);
+          const numerator = randInt(2, 8);
+          const value = numerator / (x + shift);
+          if (!Number.isInteger(value)) return this.make(grade, difficulty);
+          return makeItem({
+            domain: this.domain, skill: "Rational Equations",
+            text: `What value of x satisfies <span class="math-display">${numerator}/(x + ${shift}) = ${value}</span>?`,
+            answerValue: x, answerText: x,
+            distractors: [numerator / value, x + shift, numerator - shift],
+            steps: [`Multiply both sides by x + ${shift}: ${numerator} = ${value}(x + ${shift}).`, `Divide by ${value}: x + ${shift} = ${numerator/value}.`, `Subtract ${shift}: x = ${x}.`]
+          });
+        }
+      },
+      {
+        id: "exponential-equation", level: 11, domain: "Advanced Math", numeric: true,
+        make(grade, difficulty) {
+          const base = pick([2, 3, 4, 5]);
+          const exponent = randInt(2, 5);
+          const value = base ** exponent;
+          return makeItem({
+            domain: this.domain, skill: "Exponential Equations",
+            text: `If <span class="math-display">${base}^x = ${value}</span>, what is x?`,
+            answerValue: exponent, answerText: exponent,
+            distractors: [base * exponent, value / base, exponent + 1],
+            steps: [`Write ${value} as a power of ${base}.`, `${value} = ${base}^${exponent}.`, `Therefore x = ${exponent}.`]
+          });
+        }
+      },
+      {
+        id: "polynomial-remainder", level: 11, domain: "Advanced Math", numeric: true,
+        make(grade, difficulty) {
+          const c = randInt(1, 6);
+          const a = randInt(1, 5);
+          const b = randInt(-8, 8);
+          const d = randInt(-10, 10);
+          const answer = a*c*c + b*c + d;
+          return makeItem({
+            domain: this.domain, skill: "Polynomial Remainders",
+            text: `For <span class="math-display">p(x) = ${a}x² ${b >= 0 ? `+ ${b}x` : `− ${Math.abs(b)}x`} ${d >= 0 ? `+ ${d}` : `− ${Math.abs(d)}`}</span>, what is the remainder when p(x) is divided by x − ${c}?`,
+            answerValue: answer, answerText: answer,
+            distractors: [a*c + b + d, answer + c, d],
+            steps: [`By the Remainder Theorem, the remainder is p(${c}).`, `p(${c}) = ${a}(${c})² ${b >= 0 ? `+ ${b}(${c})` : `− ${Math.abs(b)}(${c})`} ${d >= 0 ? `+ ${d}` : `− ${Math.abs(d)}`} = ${answer}.`]
+          });
+        }
+      },
+      {
+        id: "nonlinear-system", level: 11, domain: "Advanced Math", numeric: true,
+        make(grade, difficulty) {
+          const x = randInt(1, 5);
+          const y = x * x;
+          const total = x + y;
+          return makeItem({
+            domain: this.domain, skill: "Nonlinear Systems",
+            text: `The system <span class="math-display">y = x²</span> and <span class="math-display">x + y = ${total}</span> has a positive x-solution. What is that value of x?`,
+            answerValue: x, answerText: x,
+            distractors: [y, total, x + 1],
+            steps: [`Substitute y = x² into x + y = ${total}.`, `x² + x − ${total} = 0.`, `The positive solution is x = ${x}.`]
+          });
+        }
+      },
+      {
+        id: "margin-error", level: 11, domain: "Problem-Solving and Data Analysis", numeric: false,
+        make(grade, difficulty) {
+          const center = randInt(40, 80);
+          const margin = randInt(2, 7);
+          return makeItem({
+            domain: this.domain, skill: "Margin of Error",
+            text: `A survey estimates that ${center}% of voters support a proposal, with a margin of error of ±${margin} percentage points. Which interval is supported by the estimate?`,
+            answerValue: 0, answerText: `${center-margin}% to ${center+margin}%`,
+            distractors: [`${center}% to ${center+margin}%`, `${margin}% to ${center}%`, `${center-2*margin}% to ${center+2*margin}%`],
+            steps: [`Subtract the margin: ${center} − ${margin} = ${center-margin}.`, `Add the margin: ${center} + ${margin} = ${center+margin}.`, `The interval is ${center-margin}% to ${center+margin}%.`],
+            numericEligible: false
+          });
+        }
+      },
+      {
+        id: "two-way-table", level: 11, domain: "Problem-Solving and Data Analysis", numeric: true,
+        make() {
+          const a = randInt(12, 30);
+          const b = randInt(8, 25);
+          const c = randInt(10, 28);
+          const d = randInt(7, 22);
+          const row = a + b;
+          const percent = round(a / row * 100, 1);
+          return makeItem({
+            domain: this.domain, skill: "Two-Way Tables",
+            text: `In a survey, ${a} students in Grade A preferred option X and ${b} students in Grade A preferred option Y. Among Grade A students, what percent preferred option X?`,
+            answerValue: percent, answerText: `${percent}%`,
+            distractors: [`${round(a/(a+b+c+d)*100,1)}%`, `${round(b/row*100,1)}%`, `${a}%`],
+            steps: [`The condition is Grade A, so use ${a + b} Grade A students as the denominator.`, `${a}/${a+b} × 100 = ${percent}%.`]
+          });
+        }
+      },
+      {
+        id: "circle-equation", level: 11, domain: "Geometry and Trigonometry", numeric: false,
+        make(grade, difficulty) {
+          const h = randInt(-5, 5);
+          const k = randInt(-5, 5);
+          const r = randInt(2, 8);
+          const xTerm = h >= 0 ? `(x − ${h})²` : `(x + ${Math.abs(h)})²`;
+          const yTerm = k >= 0 ? `(y − ${k})²` : `(y + ${Math.abs(k)})²`;
+          const correct = `${xTerm} + ${yTerm} = ${r*r}`;
+          return makeItem({
+            domain: this.domain, skill: "Circle Equations",
+            text: `Which equation represents a circle with center (${h}, ${k}) and radius ${r}?`,
+            answerValue: 0, answerText: correct,
+            distractors: [`${xTerm} + ${yTerm} = ${r}`, `${h >= 0 ? `(x + ${h})²` : `(x − ${Math.abs(h)})²`} + ${yTerm} = ${r*r}`, `${xTerm} − ${yTerm} = ${r*r}`],
+            steps: [`Use (x − h)² + (y − k)² = r².`, `Substitute h = ${h}, k = ${k}, and r = ${r}.`, `The equation is ${correct}.`],
+            numericEligible: false
+          });
+        }
+      },
+      {
+        id: "function-composition", level: 11, domain: "Advanced Math", numeric: true,
+        make(grade, difficulty) {
+          const a = randInt(2, 5);
+          const b = randInt(-5, 6);
+          const c = randInt(1, 6);
+          const x = randInt(1, 5);
+          const gx = x + c;
+          const answer = a * gx + b;
+          return makeItem({
+            domain: this.domain, skill: "Function Composition",
+            text: `Let <span class="math-display">f(x) = ${a}x ${b >= 0 ? `+ ${b}` : `− ${Math.abs(b)}`}</span> and <span class="math-display">g(x) = x + ${c}</span>. What is f(g(${x}))?`,
+            answerValue: answer, answerText: answer,
+            distractors: [a*x + b + c, gx, a*x + c],
+            steps: [`First find g(${x}) = ${x} + ${c} = ${gx}.`, `Then find f(${gx}) = ${a}(${gx}) ${b >= 0 ? `+ ${b}` : `− ${Math.abs(b)}`} = ${answer}.`]
+          });
+        }
+      },
+      {
+        id: "regression-residual", level: 11, domain: "Problem-Solving and Data Analysis", numeric: true,
+        make(grade, difficulty) {
+          const slope = randInt(2, 7);
+          const intercept = randInt(5, 20);
+          const x = randInt(5, 15);
+          const predicted = slope * x + intercept;
+          const residual = pick([-6, -4, -3, 3, 4, 6]);
+          const observed = predicted + residual;
+          return makeItem({
+            domain: this.domain, skill: "Residuals",
+            text: `A model predicts <span class="math-display">y = ${slope}x + ${intercept}</span>. When x = ${x}, the observed value is ${observed}. What is the residual, defined as observed minus predicted?`,
+            answerValue: residual, answerText: residual,
+            distractors: [-residual, predicted, observed],
+            steps: [`Predicted value = ${slope}(${x}) + ${intercept} = ${predicted}.`, `Residual = observed − predicted = ${observed} − ${predicted} = ${residual}.`]
+          });
+        }
+      },
+      {
+        id: "inverse-function", level: 12, domain: "Advanced Math", numeric: true,
+        make(grade, difficulty) {
+          const a = randInt(2, 7);
+          const b = randInt(-8, 8);
+          const x = randInt(2, 12);
+          const y = a*x + b;
+          return makeItem({
+            domain: this.domain, skill: "Inverse Functions",
+            text: `For <span class="math-display">f(x) = ${a}x ${b >= 0 ? `+ ${b}` : `− ${Math.abs(b)}`}</span>, what is f⁻¹(${y})?`,
+            answerValue: x, answerText: x,
+            distractors: [y, round((y+b)/a,2), a*y+b],
+            steps: [`f⁻¹(${y}) is the input whose output is ${y}.`, `Solve ${a}x ${b >= 0 ? `+ ${b}` : `− ${Math.abs(b)}`} = ${y}.`, `The solution is x = ${x}.`]
+          });
+        }
+      },
+      {
+        id: "radical-equation", level: 12, domain: "Advanced Math", numeric: true,
+        make(grade, difficulty) {
+          const root = randInt(3, 10);
+          const shift = randInt(1, 12);
+          const answer = root*root - shift;
+          return makeItem({
+            domain: this.domain, skill: "Radical Equations",
+            text: `What value of x satisfies <span class="math-display">√(x + ${shift}) = ${root}</span>?`,
+            answerValue: answer, answerText: answer,
+            distractors: [root - shift, root*root + shift, root + shift],
+            steps: [`Square both sides: x + ${shift} = ${root*root}.`, `Subtract ${shift}: x = ${answer}.`]
+          });
+        }
+      },
+      {
+        id: "rational-expression", level: 12, domain: "Advanced Math", numeric: false,
+        make(grade, difficulty) {
+          const a = randInt(2, 8);
+          return makeItem({
+            domain: this.domain, skill: "Equivalent Rational Expressions",
+            text: `For x ≠ ${a}, which expression is equivalent to <span class="math-display">(x² − ${a*a})/(x − ${a})</span>?`,
+            answerValue: 0, answerText: `x + ${a}`,
+            distractors: [`x − ${a}`, `x² + ${a}`, `${a}x`],
+            steps: [`Factor the numerator: x² − ${a*a} = (x − ${a})(x + ${a}).`, `Cancel the common factor x − ${a}.`, `The expression simplifies to x + ${a}.`],
+            numericEligible: false
+          });
+        }
+      }
+    ];
+
+    function targetLevelFor(grade, difficulty) {
+      if (difficulty === 1) return clamp(grade - 2, 6, 12);
+      if (difficulty === 2) return clamp(grade - 1, 6, 12);
+      return grade;
+    }
+
+    function pickTemplate(grade, domain, difficulty, needNumeric, usage) {
+      const target = targetLevelFor(grade, difficulty);
+      let candidates = TEMPLATES.filter(template => template.level <= grade && template.domain === domain);
+      if (needNumeric) candidates = candidates.filter(template => template.numeric);
+      candidates.sort((a, b) => {
+        const scoreA = Math.abs(a.level - target) + (usage[a.id] || 0) * 0.8;
+        const scoreB = Math.abs(b.level - target) + (usage[b.id] || 0) * 0.8;
+        return scoreA - scoreB;
+      });
+      const best = candidates.slice(0, Math.min(6, candidates.length));
+      const selected = pick(best.length ? best : candidates);
+      usage[selected.id] = (usage[selected.id] || 0) + 1;
+      return selected;
+    }
+
+    function difficultySequence(route) {
+      const values = route === "advanced"
+        ? [1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3]
+        : route === "standard"
+          ? [1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3]
+          : [1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3];
+      return shuffle(values);
+    }
+
+    function buildDomainSlots(grade) {
+      const quotas = GRADE_PROFILES[grade].quotas;
+      const slots = [];
+      DOMAIN_NAMES.forEach(domain => {
+        for (let i = 0; i < quotas[domain]; i += 1) slots.push(domain);
+      });
+      return shuffle(slots);
+    }
+
+    function generateModule(grade, route, moduleNumber) {
+      const domains = buildDomainSlots(grade);
+      const difficulties = difficultySequence(route);
+      const numericPositions = moduleNumber === 1 ? new Set([3, 7, 11, 16, 20]) : new Set([2, 6, 10, 14, 18, 21]);
+      const usage = {};
+      const questions = [];
+
+      for (let i = 0; i < QUESTIONS_PER_MODULE; i += 1) {
+        const needNumeric = numericPositions.has(i);
+        let template = pickTemplate(grade, domains[i], difficulties[i], needNumeric, usage);
+        let item = template.make(grade, difficulties[i]);
+        let attempts = 0;
+        while (needNumeric && !item.numericEligible && attempts < 8) {
+          template = pickTemplate(grade, domains[i], difficulties[i], true, usage);
+          item = template.make(grade, difficulties[i]);
+          attempts += 1;
+        }
+        const question = finalizeItem(item, needNumeric ? "numeric" : "choice", difficulties[i], template.id);
+        question.module = moduleNumber;
+        question.localNumber = i + 1;
+        questions.push(question);
+      }
+      return questions;
+    }
+
+    const state = {
+      studentName: "",
+      grade: 6,
+      module: 1,
+      route: "initial",
+      moduleQuestions: [[], []],
+      answers: [[], []],
+      marked: [[], []],
+      current: 0,
+      secondsLeft: MODULE_SECONDS,
+      totalTimeUsed: 0,
+      moduleStartedAt: null,
+      timerId: null,
+      submitted: false
+    };
+
+    const els = {
+      introScreen: document.getElementById("introScreen"),
+      testScreen: document.getElementById("testScreen"),
+      moduleScreen: document.getElementById("moduleScreen"),
+      resultsScreen: document.getElementById("resultsScreen"),
+      studentName: document.getElementById("studentName"),
+      gradeSelect: document.getElementById("gradeSelect"),
+      gradeHelp: document.getElementById("gradeHelp"),
+      gradeInfoTile: document.getElementById("gradeInfoTile"),
+      introTitle: document.getElementById("introTitle"),
+      introDescription: document.getElementById("introDescription"),
+      brandMark: document.getElementById("brandMark"),
+      brandTitle: document.getElementById("brandTitle"),
+      brandSubtitle: document.getElementById("brandSubtitle"),
+      startButton: document.getElementById("startButton"),
+      continueButton: document.getElementById("continueButton"),
+      startModule2Button: document.getElementById("startModule2Button"),
+      transitionGrade: document.getElementById("transitionGrade"),
+      transitionAnswered: document.getElementById("transitionAnswered"),
+      timerBox: document.getElementById("timerBox"),
+      timerValue: document.getElementById("timerValue"),
+      referenceButton: document.getElementById("referenceButton"),
+      calculatorButton: document.getElementById("calculatorButton"),
+      moduleChip: document.getElementById("moduleChip"),
+      questionCount: document.getElementById("questionCount"),
+      skillPill: document.getElementById("skillPill"),
+      questionNumberBadge: document.getElementById("questionNumberBadge"),
+      questionText: document.getElementById("questionText"),
+      answerArea: document.getElementById("answerArea"),
+      markButton: document.getElementById("markButton"),
+      backButton: document.getElementById("backButton"),
+      nextButton: document.getElementById("nextButton"),
+      questionGrid: document.getElementById("questionGrid"),
+      progressBar: document.getElementById("progressBar"),
+      progressText: document.getElementById("progressText"),
+      finishButton: document.getElementById("finishButton"),
+      resultHeading: document.getElementById("resultHeading"),
+      resultSubheading: document.getElementById("resultSubheading"),
+      percentScore: document.getElementById("percentScore"),
+      correctScore: document.getElementById("correctScore"),
+      timeUsed: document.getElementById("timeUsed"),
+      performanceBand: document.getElementById("performanceBand"),
+      topicBreakdown: document.getElementById("topicBreakdown"),
+      analysisSummary: document.getElementById("analysisSummary"),
+      wrongQuestionSummary: document.getElementById("wrongQuestionSummary"),
+      reviewList: document.getElementById("reviewList"),
+      practiceIntro: document.getElementById("practiceIntro"),
+      practiceList: document.getElementById("practiceList"),
+      printButton: document.getElementById("printButton"),
+      restartButton: document.getElementById("restartButton"),
+      referenceModal: document.getElementById("referenceModal"),
+      referenceGrid: document.getElementById("referenceGrid"),
+      referenceGradeNote: document.getElementById("referenceGradeNote"),
+      calculatorModal: document.getElementById("calculatorModal"),
+      confirmModal: document.getElementById("confirmModal"),
+      confirmTitle: document.getElementById("confirmTitle"),
+      confirmMessage: document.getElementById("confirmMessage"),
+      cancelFinishButton: document.getElementById("cancelFinishButton"),
+      confirmFinishButton: document.getElementById("confirmFinishButton"),
+      calculatorDisplay: document.getElementById("calculatorDisplay"),
+      calculatorGrid: document.getElementById("calculatorGrid"),
+      toast: document.getElementById("toast")
+    };
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function showToast(message) {
+      els.toast.textContent = message;
+      els.toast.classList.remove("hidden");
+      clearTimeout(showToast.timeoutId);
+      showToast.timeoutId = setTimeout(() => els.toast.classList.add("hidden"), 2400);
+    }
+
+    function storageGet(key) {
+      try { return window.localStorage.getItem(key); } catch (error) { return null; }
+    }
+
+    function storageSet(key, value) {
+      try { window.localStorage.setItem(key, value); } catch (error) { /* Storage may be unavailable in restricted browsing modes. */ }
+    }
+
+    function storageRemove(key) {
+      try { window.localStorage.removeItem(key); } catch (error) { /* Storage may be unavailable in restricted browsing modes. */ }
+    }
+
+    function currentQuestions() {
+      return state.moduleQuestions[state.module - 1];
+    }
+
+    function currentAnswers() {
+      return state.answers[state.module - 1];
+    }
+
+    function currentMarked() {
+      return state.marked[state.module - 1];
+    }
+
+    function updateGradePreview() {
+      const grade = Number(els.gradeSelect.value);
+      const profile = GRADE_PROFILES[grade];
+      els.gradeInfoTile.textContent = `Grade ${grade}`;
+      els.gradeHelp.textContent = profile.summary;
+      els.startButton.textContent = `Start Grade ${grade} Test`;
+      els.introTitle.textContent = `Grade ${grade} SAT-Style Math Practice`;
+      els.introDescription.textContent = `This two-module test follows the digital SAT Math timing and question count while limiting the mathematical content to skills appropriate for Grade ${grade}.`;
+    }
+
+    function updateBrand() {
+      els.brandMark.textContent = `G${state.grade}`;
+      els.brandTitle.textContent = `Grade ${state.grade} Math Practice`;
+      els.brandSubtitle.textContent = `Module ${state.module} of 2 · SAT-style timing`;
+    }
+
+    function renderReference() {
+      const items = REFERENCE_SETS[state.grade] || REFERENCE_SETS[12];
+      els.referenceGradeNote.textContent = `Reference information selected for Grade ${state.grade}. Not every formula is needed on every test.`;
+      els.referenceGrid.innerHTML = items.map(([title, body]) => `<div class="formula-card"><strong>${escapeHtml(title)}</strong>${body}</div>`).join("");
+    }
+
+    function saveState() {
+      if (state.submitted || !state.moduleStartedAt) return;
+      const data = {
+        studentName: state.studentName,
+        grade: state.grade,
+        module: state.module,
+        route: state.route,
+        moduleQuestions: state.moduleQuestions,
+        answers: state.answers,
+        marked: state.marked,
+        current: state.current,
+        secondsLeft: state.secondsLeft,
+        totalTimeUsed: state.totalTimeUsed,
+        moduleStartedAt: state.moduleStartedAt
+      };
+      storageSet(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function getSavedState() {
+      try {
+        const raw = storageGet(STORAGE_KEY);
+        if (!raw) return null;
+        const data = JSON.parse(raw);
+        if (![6,7,8,9,10,11,12].includes(Number(data.grade))) return null;
+        if (!Array.isArray(data.moduleQuestions) || !data.moduleQuestions[0]?.length) return null;
+        return data;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function applySavedState(saved) {
+      state.studentName = saved.studentName || "";
+      state.grade = Number(saved.grade) || 6;
+      state.module = Number(saved.module) === 2 ? 2 : 1;
+      state.route = saved.route || "initial";
+      state.moduleQuestions = saved.moduleQuestions;
+      state.answers = saved.answers;
+      state.marked = saved.marked;
+      state.current = clamp(Number(saved.current) || 0, 0, QUESTIONS_PER_MODULE - 1);
+      state.secondsLeft = clamp(Number(saved.secondsLeft) || MODULE_SECONDS, 0, MODULE_SECONDS);
+      state.totalTimeUsed = Number(saved.totalTimeUsed) || 0;
+      state.moduleStartedAt = saved.moduleStartedAt || Date.now();
+      state.submitted = false;
+    }
+
+    function initializeNewTest() {
+      state.studentName = els.studentName.value.trim();
+      state.grade = Number(els.gradeSelect.value);
+      state.module = 1;
+      state.route = "initial";
+      state.moduleQuestions = [generateModule(state.grade, "initial", 1), []];
+      state.answers = [Array(QUESTIONS_PER_MODULE).fill(null), []];
+      state.marked = [Array(QUESTIONS_PER_MODULE).fill(false), []];
+      state.current = 0;
+      state.secondsLeft = MODULE_SECONDS;
+      state.totalTimeUsed = 0;
+      state.moduleStartedAt = Date.now();
+      state.submitted = false;
+    }
+
+    function startTest(isResume = false) {
+      if (!isResume) initializeNewTest();
+      els.introScreen.classList.add("hidden");
+      els.moduleScreen.classList.add("hidden");
+      els.resultsScreen.classList.add("hidden");
+      els.testScreen.classList.remove("hidden");
+      els.timerBox.classList.remove("hidden");
+      els.referenceButton.classList.remove("hidden");
+      els.calculatorButton.classList.remove("hidden");
+      updateBrand();
+      renderReference();
+      renderNavigator();
+      renderQuestion();
+      updateTimerDisplay();
+      startTimer();
+      saveState();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startTimer() {
+      clearInterval(state.timerId);
+      state.timerId = setInterval(() => {
+        state.secondsLeft -= 1;
+        updateTimerDisplay();
+        if (state.secondsLeft % 5 === 0) saveState();
+        if (state.secondsLeft <= 0) {
+          state.secondsLeft = 0;
+          clearInterval(state.timerId);
+          updateTimerDisplay();
+          if (state.module === 1) {
+            showToast("Module 1 time is up. Moving to Module 2.");
+            completeModule();
+          } else {
+            showToast("Module 2 time is up. Submitting your test.");
+            submitTest();
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(state.secondsLeft / 60);
+      const seconds = state.secondsLeft % 60;
+      els.timerValue.textContent = `${minutes}:${String(seconds).padStart(2, "0")}`;
+      els.timerValue.classList.toggle("timer-warning", state.secondsLeft <= 5 * 60 && state.secondsLeft > 60);
+      els.timerValue.classList.toggle("timer-danger", state.secondsLeft <= 60);
+    }
+
+    function renderQuestion() {
+      const questions = currentQuestions();
+      const q = questions[state.current];
+      const answers = currentAnswers();
+      const marked = currentMarked();
+      els.moduleChip.textContent = `Module ${state.module} of 2`;
+      els.questionCount.textContent = `Question ${state.current + 1} of ${QUESTIONS_PER_MODULE}`;
+      els.questionNumberBadge.textContent = state.current + 1;
+      els.skillPill.textContent = q.skill;
+      els.questionText.innerHTML = q.text;
+      els.answerArea.innerHTML = "";
+
+      if (q.type === "choice") {
+        const choices = document.createElement("div");
+        choices.className = "choices";
+        q.choices.forEach((choiceText, choiceIndex) => {
+          const label = document.createElement("label");
+          label.className = "choice" + (answers[state.current] === choiceIndex ? " selected" : "");
+          label.innerHTML = `<input type="radio" name="answer" value="${choiceIndex}" ${answers[state.current] === choiceIndex ? "checked" : ""}><span class="choice-letter">${String.fromCharCode(65 + choiceIndex)}</span><span>${escapeHtml(choiceText)}</span>`;
+          label.querySelector("input").addEventListener("change", () => {
+            answers[state.current] = choiceIndex;
+            saveState();
+            renderQuestion();
+          });
+          choices.appendChild(label);
+        });
+        els.answerArea.appendChild(choices);
+      } else {
+        const wrapper = document.createElement("div");
+        wrapper.className = "numeric-answer-wrap";
+        wrapper.innerHTML = `<label class="field-label" for="numericAnswer">Your answer</label><input id="numericAnswer" class="numeric-input" type="text" inputmode="decimal" placeholder="Enter a number" value="${answers[state.current] ?? ""}"><p class="numeric-help">Fractions such as 3/4 are accepted.</p>`;
+        const input = wrapper.querySelector("input");
+        input.addEventListener("input", () => {
+          answers[state.current] = input.value;
+          saveState();
+          updateNavigatorStatus();
+        });
+        els.answerArea.appendChild(wrapper);
+      }
+
+      els.markButton.textContent = marked[state.current] ? "★ Marked for Review" : "☆ Mark for Review";
+      els.markButton.classList.toggle("marked", marked[state.current]);
+      els.backButton.disabled = state.current === 0;
+      els.nextButton.textContent = state.current === QUESTIONS_PER_MODULE - 1 ? "Review Module" : "Next";
+      els.finishButton.textContent = state.module === 1 ? "Finish Module 1" : "Submit Test";
+      updateNavigatorStatus();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function isAnswered(value) {
+      return value !== null && String(value).trim() !== "";
+    }
+
+    function renderNavigator() {
+      els.questionGrid.innerHTML = "";
+      for (let index = 0; index < QUESTIONS_PER_MODULE; index += 1) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "question-nav-button";
+        button.textContent = index + 1;
+        button.addEventListener("click", () => {
+          state.current = index;
+          saveState();
+          renderQuestion();
+        });
+        els.questionGrid.appendChild(button);
+      }
+      updateNavigatorStatus();
+    }
+
+    function updateNavigatorStatus() {
+      const answers = currentAnswers();
+      const marked = currentMarked();
+      const buttons = [...els.questionGrid.children];
+      buttons.forEach((button, index) => {
+        button.className = "question-nav-button";
+        if (isAnswered(answers[index])) button.classList.add("answered");
+        if (marked[index]) button.classList.add("review");
+        if (index === state.current) button.classList.add("current");
+      });
+      const answered = answers.filter(isAnswered).length;
+      els.progressText.textContent = `${answered} / ${QUESTIONS_PER_MODULE}`;
+      els.progressBar.style.width = `${answered / QUESTIONS_PER_MODULE * 100}%`;
+    }
+
+    function moveQuestion(direction) {
+      const next = state.current + direction;
+      if (next >= 0 && next < QUESTIONS_PER_MODULE) {
+        state.current = next;
+        saveState();
+        renderQuestion();
+      } else if (direction > 0) {
+        showToast("You are at the end of this module. Review marked items or finish the module.");
+      }
+    }
+
+    function openFinishConfirmation() {
+      const unanswered = currentAnswers().filter(value => !isAnswered(value)).length;
+      els.confirmTitle.textContent = state.module === 1 ? "Finish Module 1?" : "Submit Test?";
+      els.confirmMessage.textContent = unanswered
+        ? `You have ${unanswered} unanswered question${unanswered === 1 ? "" : "s"} in this module. Once you leave the module, you cannot return.`
+        : state.module === 1
+          ? "All questions are answered. Once you continue, Module 1 will be locked."
+          : "All questions are answered. Submit the test to view your analysis and practice set.";
+      els.confirmFinishButton.textContent = state.module === 1 ? "Finish Module 1" : "Submit Test";
+      openModal(els.confirmModal);
+    }
+
+    function parseNumeric(value) {
+      const cleaned = String(value).trim().replaceAll(",", "").replaceAll("$", "").replaceAll("%", "");
+      if (!cleaned) return NaN;
+      if (/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(cleaned)) {
+        const [top, bottom] = cleaned.split("/").map(Number);
+        return bottom === 0 ? NaN : top / bottom;
+      }
+      return Number(cleaned);
+    }
+
+    function isCorrect(question, response) {
+      if (!isAnswered(response)) return false;
+      if (question.type === "choice") return Number(response) === question.answer;
+      const numeric = parseNumeric(response);
+      return Number.isFinite(numeric) && Math.abs(numeric - Number(question.answer)) <= 0.001;
+    }
+
+    function moduleScore(moduleIndex) {
+      return state.moduleQuestions[moduleIndex].reduce((score, q, index) => score + (isCorrect(q, state.answers[moduleIndex][index]) ? 1 : 0), 0);
+    }
+
+    function recordModuleTime() {
+      state.totalTimeUsed += MODULE_SECONDS - state.secondsLeft;
+    }
+
+    function completeModule() {
+      closeModal(els.confirmModal);
+      clearInterval(state.timerId);
+      recordModuleTime();
+      const score = moduleScore(0);
+      state.route = score >= 15 ? "advanced" : "standard";
+      state.moduleQuestions[1] = generateModule(state.grade, state.route, 2);
+      state.answers[1] = Array(QUESTIONS_PER_MODULE).fill(null);
+      state.marked[1] = Array(QUESTIONS_PER_MODULE).fill(false);
+      state.module = 2;
+      state.current = 0;
+      state.secondsLeft = MODULE_SECONDS;
+      state.moduleStartedAt = null;
+      els.testScreen.classList.add("hidden");
+      els.timerBox.classList.add("hidden");
+      els.referenceButton.classList.add("hidden");
+      els.calculatorButton.classList.add("hidden");
+      els.moduleScreen.classList.remove("hidden");
+      els.transitionGrade.textContent = `Grade ${state.grade}`;
+      els.transitionAnswered.textContent = `${state.answers[0].filter(isAnswered).length} / ${QUESTIONS_PER_MODULE}`;
+      storageSet(STORAGE_KEY, JSON.stringify({
+        studentName: state.studentName,
+        grade: state.grade,
+        module: state.module,
+        route: state.route,
+        moduleQuestions: state.moduleQuestions,
+        answers: state.answers,
+        marked: state.marked,
+        current: state.current,
+        secondsLeft: state.secondsLeft,
+        totalTimeUsed: state.totalTimeUsed,
+        moduleStartedAt: null
+      }));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function beginModule2() {
+      state.moduleStartedAt = Date.now();
+      els.moduleScreen.classList.add("hidden");
+      startTest(true);
+    }
+
+    function submitTest() {
+      closeModal(els.confirmModal);
+      clearInterval(state.timerId);
+      if (!state.submitted) recordModuleTime();
+      state.submitted = true;
+      storageRemove(STORAGE_KEY);
+      els.testScreen.classList.add("hidden");
+      els.moduleScreen.classList.add("hidden");
+      els.timerBox.classList.add("hidden");
+      els.referenceButton.classList.add("hidden");
+      els.calculatorButton.classList.add("hidden");
+      els.resultsScreen.classList.remove("hidden");
+      renderResults();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function flattenTest() {
+      const questions = [...state.moduleQuestions[0], ...state.moduleQuestions[1]];
+      const answers = [...state.answers[0], ...state.answers[1]];
+      return { questions, answers };
+    }
+
+    function performanceBand(percent) {
+      if (percent >= 90) return "Excellent";
+      if (percent >= 75) return "Strong";
+      if (percent >= 60) return "Developing";
+      if (percent >= 40) return "Needs Practice";
+      return "Build Foundations";
+    }
+
+    function formatTime(seconds) {
+      const minutes = Math.floor(seconds / 60);
+      const remaining = seconds % 60;
+      return `${minutes}:${String(remaining).padStart(2, "0")}`;
+    }
+
+    function getDomainStats(results, questions) {
+      const map = new Map(DOMAIN_NAMES.map(domain => [domain, { domain, total: 0, correct: 0, missed: 0, percent: 0 }]));
+      questions.forEach((question, index) => {
+        const entry = map.get(question.domain);
+        entry.total += 1;
+        if (results[index]) entry.correct += 1;
+      });
+      return [...map.values()].map(entry => ({
+        ...entry,
+        missed: entry.total - entry.correct,
+        percent: entry.total ? Math.round(entry.correct / entry.total * 100) : 0
+      }));
+    }
+
+    function renderResults() {
+      const { questions, answers } = flattenTest();
+      const results = questions.map((question, index) => isCorrect(question, answers[index]));
+      const correct = results.filter(Boolean).length;
+      const percent = Math.round(correct / TOTAL_QUESTIONS * 100);
+      const student = state.studentName ? `, ${escapeHtml(state.studentName)}` : "";
+      els.resultHeading.textContent = `Grade ${state.grade} Test Complete${state.studentName ? `, ${state.studentName}` : ""}`;
+      els.resultSubheading.textContent = `This report covers both adaptive modules. The score is a grade-level practice result, not an official SAT score.`;
+      els.percentScore.textContent = `${percent}%`;
+      els.correctScore.textContent = `${correct} / ${TOTAL_QUESTIONS}`;
+      els.timeUsed.textContent = formatTime(state.totalTimeUsed);
+      els.performanceBand.textContent = performanceBand(percent);
+      renderTopicBreakdown(results, questions);
+      renderPerformanceAnalysis(results, questions, answers);
+      renderReview(results, questions, answers);
+      renderTargetedPractice(results, questions);
+    }
+
+    function renderTopicBreakdown(results, questions) {
+      const stats = getDomainStats(results, questions);
+      els.topicBreakdown.innerHTML = stats.map(item => `
+        <div class="topic-row">
+          <div class="topic-name">${escapeHtml(item.domain)}</div>
+          <div class="topic-bar"><div class="topic-fill" style="width:${item.percent}%"></div></div>
+          <div class="topic-score">${item.correct}/${item.total} · ${item.percent}%</div>
+        </div>
+      `).join("");
+    }
+
+    function renderPerformanceAnalysis(results, questions, answers) {
+      const stats = getDomainStats(results, questions).sort((a, b) => b.percent - a.percent || b.total - a.total);
+      const strongest = stats.filter(item => item.percent >= stats[0].percent).slice(0, 2);
+      const weakest = [...stats].sort((a, b) => a.percent - b.percent || b.missed - a.missed).slice(0, 2);
+      const strengthsHtml = strongest.map(item => `<li><strong>${escapeHtml(item.domain)}:</strong> ${item.correct}/${item.total} correct. ${escapeHtml(DOMAIN_ADVICE[item.domain].strength)}</li>`).join("");
+      const weaknessHtml = weakest.map(item => `<li><strong>${escapeHtml(item.domain)}:</strong> ${item.missed} missed. ${escapeHtml(DOMAIN_ADVICE[item.domain].focus)}</li>`).join("");
+      const priorityHtml = weakest.map((item, index) => `<li><strong>Priority ${index + 1}:</strong> ${escapeHtml(item.domain)} — ${escapeHtml(DOMAIN_ADVICE[item.domain].strategy)}</li>`).join("");
+      const unanswered = answers.filter(value => !isAnswered(value)).length;
+      const averageSeconds = Math.round(state.totalTimeUsed / TOTAL_QUESTIONS);
+      let habitText = `Average pace was about ${averageSeconds} seconds per question.`;
+      if (unanswered) habitText += ` ${unanswered} question${unanswered === 1 ? " was" : "s were"} unanswered, so pacing and final review need attention.`;
+      else if (state.totalTimeUsed < 48 * 60) habitText += " You finished well before time; use extra time to recheck signs, units, and marked questions.";
+      else habitText += " All questions were answered; continue protecting the final minutes for marked questions.";
+
+      els.analysisSummary.innerHTML = `
+        <article class="analysis-card strength"><h3>Strengths</h3><ul>${strengthsHtml}</ul><p>These are the most secure areas in this test.</p></article>
+        <article class="analysis-card weakness"><h3>Areas to Improve</h3><ul>${weaknessHtml}</ul><p>Confirm these patterns with the targeted practice below.</p></article>
+        <article class="analysis-card focus"><h3>What to Focus on Next</h3><ul>${priorityHtml}</ul><p><strong>Test habit:</strong> ${escapeHtml(habitText)}</p></article>
+      `;
+    }
+
+    function answerText(question, response) {
+      if (!isAnswered(response)) return "No answer";
+      if (question.type === "choice") return question.choices[Number(response)] ?? "No answer";
+      return String(response);
+    }
+
+    function correctAnswerText(question) {
+      return question.type === "choice" ? question.choices[question.answer] : question.displayAnswer;
+    }
+
+    function renderStepsList(steps) {
+      return `<ol class="solution-steps">${steps.map(step => `<li>${escapeHtml(step)}</li>`).join("")}</ol>`;
+    }
+
+    function renderReview(results, questions, answers) {
+      const wrongIndexes = results.map((correct, index) => correct ? -1 : index).filter(index => index >= 0);
+      if (!wrongIndexes.length) {
+        els.wrongQuestionSummary.textContent = "Perfect score: no questions were missed. The practice set below provides challenging mixed reinforcement.";
+        els.wrongQuestionSummary.classList.add("perfect-summary");
+        els.reviewList.innerHTML = "";
+        return;
+      }
+      els.wrongQuestionSummary.classList.remove("perfect-summary");
+      els.wrongQuestionSummary.textContent = `Review ${wrongIndexes.length} missed question${wrongIndexes.length === 1 ? "" : "s"}. Each card shows your answer, the correct answer, and the solution steps.`;
+      els.reviewList.innerHTML = wrongIndexes.map(index => {
+        const q = questions[index];
+        const response = answers[index];
+        const globalNumber = index + 1;
+        return `
+          <article class="review-card incorrect">
+            <div class="review-head"><strong>Question ${globalNumber} · Module ${q.module} · ${escapeHtml(q.skill)}</strong><span class="status-incorrect">${isAnswered(response) ? "Incorrect" : "Unanswered"}</span></div>
+            <div class="review-body">
+              <div>${q.text}</div>
+              <p class="answer-line"><strong>Your answer:</strong> ${escapeHtml(answerText(q, response))}</p>
+              <p class="answer-line"><strong>Correct answer:</strong> ${escapeHtml(correctAnswerText(q))}</p>
+              <p class="solution-title">Step-by-step solution</p>
+              ${renderStepsList(q.steps || [q.explanation])}
+              <p class="focus-note"><strong>Skill reminder:</strong> ${escapeHtml(q.tip || DOMAIN_ADVICE[q.domain].strategy)}</p>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function choosePracticePlan(results, questions) {
+      const stats = getDomainStats(results, questions).sort((a, b) => a.percent - b.percent || b.missed - a.missed);
+      const missed = stats.filter(item => item.missed > 0);
+      if (!missed.length) return [{ domain: "Advanced Math", count: 5 }, { domain: "Algebra", count: 5 }];
+      if (missed[1] && missed[1].percent <= missed[0].percent + 15) return [{ domain: missed[0].domain, count: 6 }, { domain: missed[1].domain, count: 4 }];
+      return [{ domain: missed[0].domain, count: 10 }];
+    }
+
+    function makePracticeQuestion(domain, index) {
+      const usage = {};
+      const difficulty = index < 3 ? 1 : index < 8 ? 2 : 3;
+      let template = pickTemplate(state.grade, domain, difficulty, false, usage);
+      let item = template.make(state.grade, difficulty);
+      return finalizeItem(item, "choice", difficulty, template.id);
+    }
+
+    function renderTargetedPractice(results, questions) {
+      const plan = choosePracticePlan(results, questions);
+      const items = [];
+      plan.forEach(part => {
+        for (let i = 0; i < part.count; i += 1) items.push(makePracticeQuestion(part.domain, items.length));
+      });
+      const domainNames = plan.map(part => `${part.domain} (${part.count})`).join(" and ");
+      const hadMistakes = results.some(result => !result);
+      els.practiceIntro.textContent = hadMistakes
+        ? `This Grade ${state.grade} set targets the lowest-scoring area${plan.length > 1 ? "s" : ""}: ${domainNames}. Solve each item before opening its answer.`
+        : `No questions were missed, so this Grade ${state.grade} set provides higher-value mixed reinforcement: ${domainNames}.`;
+      els.practiceList.innerHTML = items.slice(0, 10).map((item, index) => `
+        <article class="practice-card">
+          <div class="practice-head"><strong>Practice ${index + 1}</strong><span class="practice-domain">${escapeHtml(item.domain)}</span></div>
+          <div class="practice-body">
+            <div class="practice-question">${item.text}</div>
+            ${item.type === "choice" ? `<div class="practice-options">${item.choices.map((choice, choiceIndex) => `<div>${String.fromCharCode(65 + choiceIndex)}. ${escapeHtml(choice)}</div>`).join("")}</div>` : ""}
+            <div class="practice-workspace">Work space</div>
+            <details class="solution-details"><summary>Show answer and solution</summary><div class="solution-details-content"><p><strong>Correct answer:</strong> ${escapeHtml(correctAnswerText(item))}</p>${renderStepsList(item.steps || [item.explanation])}</div></details>
+          </div>
+        </article>`).join("");
+    }
+
+    function resetTest() {
+      clearInterval(state.timerId);
+      state.studentName = "";
+      state.grade = Number(els.gradeSelect.value) || 6;
+      state.module = 1;
+      state.route = "initial";
+      state.moduleQuestions = [[], []];
+      state.answers = [[], []];
+      state.marked = [[], []];
+      state.current = 0;
+      state.secondsLeft = MODULE_SECONDS;
+      state.totalTimeUsed = 0;
+      state.moduleStartedAt = null;
+      state.submitted = false;
+      storageRemove(STORAGE_KEY);
+      els.studentName.value = "";
+      els.resultsScreen.classList.add("hidden");
+      els.testScreen.classList.add("hidden");
+      els.moduleScreen.classList.add("hidden");
+      els.introScreen.classList.remove("hidden");
+      els.continueButton.classList.add("hidden");
+      els.brandMark.textContent = "SAT";
+      els.brandTitle.textContent = "Grade 6–12 Math Practice";
+      els.brandSubtitle.textContent = "SAT-style timing · Grade-calibrated content";
+      updateGradePreview();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openModal(element) { element.classList.remove("hidden"); }
+    function closeModal(element) { element.classList.add("hidden"); }
+
+    function calculateExpression() {
+      const expression = els.calculatorDisplay.value.trim();
+      if (!expression) return;
+      if (!/^[0-9+\-*/().\s]+$/.test(expression)) {
+        els.calculatorDisplay.value = "Error";
+        return;
+      }
+      try {
+        const value = Function(`"use strict"; return (${expression})`)();
+        els.calculatorDisplay.value = Number.isFinite(value) ? String(round(value, 10)) : "Error";
+      } catch (error) {
+        els.calculatorDisplay.value = "Error";
+      }
+    }
+
+    els.gradeSelect.addEventListener("change", updateGradePreview);
+    els.startButton.addEventListener("click", () => startTest(false));
+    els.startModule2Button.addEventListener("click", beginModule2);
+
+    els.continueButton.addEventListener("click", () => {
+      const saved = getSavedState();
+      if (!saved) {
+        els.continueButton.classList.add("hidden");
+        showToast("No saved test was found.");
+        return;
+      }
+      applySavedState(saved);
+      if (!state.moduleStartedAt && state.module === 2) {
+        els.introScreen.classList.add("hidden");
+        els.moduleScreen.classList.remove("hidden");
+        els.transitionGrade.textContent = `Grade ${state.grade}`;
+        els.transitionAnswered.textContent = `${state.answers[0].filter(isAnswered).length} / ${QUESTIONS_PER_MODULE}`;
+      } else {
+        startTest(true);
+      }
+    });
+
+    els.markButton.addEventListener("click", () => {
+      currentMarked()[state.current] = !currentMarked()[state.current];
+      saveState();
+      renderQuestion();
+    });
+    els.backButton.addEventListener("click", () => moveQuestion(-1));
+    els.nextButton.addEventListener("click", () => moveQuestion(1));
+    els.finishButton.addEventListener("click", openFinishConfirmation);
+    els.cancelFinishButton.addEventListener("click", () => closeModal(els.confirmModal));
+    els.confirmFinishButton.addEventListener("click", () => state.module === 1 ? completeModule() : submitTest());
+    els.printButton.addEventListener("click", () => window.print());
+    els.restartButton.addEventListener("click", resetTest);
+    els.referenceButton.addEventListener("click", () => openModal(els.referenceModal));
+    els.calculatorButton.addEventListener("click", () => openModal(els.calculatorModal));
+
+    document.querySelectorAll("[data-close]").forEach(button => {
+      button.addEventListener("click", () => closeModal(document.getElementById(button.dataset.close)));
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", event => {
+        if (event.target === backdrop) closeModal(backdrop);
+      });
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") document.querySelectorAll(".modal-backdrop:not(.hidden)").forEach(closeModal);
+    });
+
+    els.calculatorGrid.addEventListener("click", event => {
+      const key = event.target.closest("[data-calc]");
+      if (!key) return;
+      const action = key.dataset.calc;
+      if (action === "clear") els.calculatorDisplay.value = "";
+      else if (action === "back") els.calculatorDisplay.value = els.calculatorDisplay.value.slice(0, -1);
+      else if (action === "equals") calculateExpression();
+      else {
+        if (els.calculatorDisplay.value === "Error") els.calculatorDisplay.value = "";
+        els.calculatorDisplay.value += action;
+      }
+      els.calculatorDisplay.focus();
+    });
+
+    els.calculatorDisplay.addEventListener("keydown", event => {
+      if (event.key === "Enter") calculateExpression();
+    });
+
+    updateGradePreview();
+    const saved = getSavedState();
+    if (saved) {
+      els.continueButton.classList.remove("hidden");
+      els.continueButton.textContent = `Continue Saved Grade ${saved.grade} Test`;
+      els.studentName.value = saved.studentName || "";
+      els.gradeSelect.value = String(saved.grade || 6);
+      updateGradePreview();
+    }
+
+  </script>
+</body>
+</html>
